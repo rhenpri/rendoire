@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import PostCard from '../components/blog/PostCard.astro';
 import { getPosts } from '../lib/blog';
 
-const PICKS = ['the-models-were-the-easy-part', 'the-safety-was-never-in-the-model', 'i-just-broke-my-kindle-and-it-got-way-better'];
+const PICKS = ['the-models-were-the-easy-part', 'token-maxxing-pandemic', 'i-just-broke-my-kindle-and-it-got-way-better'];
 const posts = await getPosts();
 const picks = PICKS.map((s) => posts.find((p) => p.slug === s)).filter(Boolean);
 ---

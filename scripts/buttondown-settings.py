@@ -73,7 +73,7 @@ WELCOME_TEXT = ("Hi,\n\nYou're in. Thanks for subscribing.\n\n"
   "I write about two things. What happens when AI meets a real organisation, and running more of my own technology instead of renting it. "
   "If you only have time for three, start with these:\n\n"
   "- [The Models Were the Easy Part](https://rendoire.com/blog/the-models-were-the-easy-part/): why most AI pilots stall, and it's not the models.\n"
-  "- [The Safety Was Never in the Model](https://rendoire.com/blog/the-safety-was-never-in-the-model/): why guardrails have to be yours.\n"
+  "- [Token-Maxxing Pandemic](https://rendoire.com/blog/token-maxxing-pandemic/): why burning more AI tokens is not the same as doing more work.\n"
   "- [I Just Broke My Kindle & It Got Way Better](https://rendoire.com/blog/i-just-broke-my-kindle-and-it-got-way-better/): a 2013 Paperwhite with no Amazon account.\n\n"
   "And if anything I write makes you disagree, or reminds you of something you've seen, just hit reply. Replies come straight to me.\n\nRyan")
 

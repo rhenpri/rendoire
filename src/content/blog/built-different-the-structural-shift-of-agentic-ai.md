@@ -113,11 +113,11 @@ You’re not competing on intelligence anymore. You’re competing on *delegatio
 
 I wrote this in the summer of 2025. Reading it again a year and a half later, most of it has held up, and one part has not.
 
-What held up: first agentic workflows do fail, and they fail for the reasons above. Not because the models are weak, but because nobody designed the loop, the boundaries or the way back when something goes wrong. Most of my writing since has been an attempt to make that practical. [The Models Were the Easy Part](/blog/the-models-were-the-easy-part/) is about the missing layer around the model, and [The Safety Was Never in the Model](/blog/the-safety-was-never-in-the-model/) is about why the guardrails have to be part of your system rather than something you assume the vendor shipped.
+What held up: first agentic workflows do fail, and they fail for the reasons above. Not because the models are weak, but because nobody designed the loop, the boundaries or the way back when something goes wrong. Most of my writing since has been an attempt to make that practical. [The Models Were the Easy Part](/blog/the-models-were-the-easy-part/) is about the missing layer around the model.
 
 What I got wrong: section five. I said fine-tuning a model was not something you do in your bedroom, and that the power to shape AI behaviour was centralising. The open-weight wave proved me wrong faster than I expected. Models from Meta, Mistral, Qwen, DeepSeek and Google can now be downloaded, run on a single decent graphics card and adapted with techniques that need a fraction of the compute that full training does. Small builders hit a lower wall than I predicted.
 
-That cuts both ways, and the second edge is the subject of the Safety essay. The same openness that lets anyone adapt a model lets anyone strip its guardrails off.
+That cuts both ways. The same openness that lets anyone adapt a model lets anyone strip its guardrails off.
 
 The closing line still stands, maybe more than when I wrote it. You are not competing on intelligence any more. Everyone can rent it, and increasingly everyone can own it. You are competing on how clearly you design what it is allowed to do.
 
