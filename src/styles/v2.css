@@ -324,3 +324,52 @@ body::after {
   background: var(--green-24);
   color: var(--text);
 }
+
+/* ------------------------------------------------------------------ */
+/*  Motion v2: one curve family, short and decisive                    */
+/* ------------------------------------------------------------------ */
+:root {
+  --ease-out: cubic-bezier(0.05, 0.7, 0.1, 1); /* arrivals: emphasised decelerate */
+  --ease-in: cubic-bezier(0.3, 0, 0.8, 0.15); /* exits */
+  --ease-std: cubic-bezier(0.2, 0, 0, 1); /* hovers, state changes */
+  --t-fast: 140ms;
+  --t-med: 240ms;
+  --t-slow: 520ms;
+}
+a,
+button,
+.card,
+.tag,
+.nav-links a,
+.pillar-card,
+.post-card-media img {
+  transition-timing-function: var(--ease-std) !important;
+  transition-duration: var(--t-med) !important;
+}
+/* Scroll reveals: smaller travel, opacity leads, siblings cascade 60ms apart. */
+.reveal {
+  transform: translateY(10px);
+  transition:
+    opacity var(--t-slow) var(--ease-out),
+    transform var(--t-slow) var(--ease-out);
+}
+.reveal.visible {
+  transition-duration: 360ms, var(--t-slow);
+}
+:is(.post-grid, .pillar-grid, .keep-reading-grid) > .reveal:nth-child(2) { transition-delay: 60ms; }
+:is(.post-grid, .pillar-grid, .keep-reading-grid) > .reveal:nth-child(3) { transition-delay: 120ms; }
+:is(.post-grid, .pillar-grid, .keep-reading-grid) > .reveal:nth-child(n + 4) { transition-delay: 180ms; }
+/* Page-to-page: quick crossfade with a 6px lift, not the browser's slow default. */
+::view-transition-old(root) {
+  animation: 160ms var(--ease-in) both vt-out;
+}
+::view-transition-new(root) {
+  animation: 280ms var(--ease-out) both vt-in;
+}
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+  .reveal { transition: none; }
+}
