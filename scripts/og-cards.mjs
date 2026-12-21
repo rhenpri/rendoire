@@ -30,34 +30,41 @@ const cards = [
   { file: 'og/about.png', kicker: 'About', title: 'Ryan Henderson', line: 'Technology manager in Derry. Live services, AI, and owning your own technology.' },
 ];
 
+// v2 "editorial broadcast": flat black, hairline structure, one green accent.
+// Lavender only on the italic half of the wordmark, as on the site.
 const page = (c) => `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face { font-family: F; src: url(${font('@fontsource-variable/fraunces', 'fraunces-latin-wght-normal.woff2')}); font-weight: 100 900; }
+@font-face { font-family: F; src: url(${font('@fontsource-variable/fraunces', 'fraunces-latin-full-normal.woff2')}); font-weight: 100 900; }
+@font-face { font-family: F; font-style: italic; src: url(${font('@fontsource-variable/fraunces', 'fraunces-latin-full-italic.woff2')}); font-weight: 100 900; }
 @font-face { font-family: G; src: url(${font('@fontsource-variable/geist', 'geist-latin-wght-normal.woff2')}); font-weight: 100 900; }
-@font-face { font-family: M; src: url(${font('@fontsource/ibm-plex-mono', 'ibm-plex-mono-latin-400-normal.woff2')}); }
+@font-face { font-family: M; src: url(${font('@fontsource/ibm-plex-mono', 'ibm-plex-mono-latin-500-normal.woff2')}); }
 * { margin: 0; box-sizing: border-box; }
-html, body { width: 1200px; height: 630px; background: #0a0a0a; }
-body {
-  padding: 26px;
-  background:
-    radial-gradient(600px 400px at 15% 5%, rgba(62, 207, 142, 0.09), transparent 70%),
-    radial-gradient(700px 400px at 95% 100%, rgba(196, 181, 253, 0.07), transparent 70%),
-    #0a0a0a;
+html, body { width: 1200px; height: 630px; background: #0a0a0a; color: #ececec; }
+body { position: relative; padding: 104px 80px 0; }
+.kicker { font: 500 20px M; color: #8f8f8f; letter-spacing: 0.14em; text-transform: uppercase; }
+.kicker b { font-weight: 500; color: #3ecf8e; margin-right: 12px; }
+h1 {
+  font-family: F; font-weight: 500; line-height: 1;
+  font-optical-sizing: auto; font-variation-settings: 'SOFT' 50, 'WONK' 0;
+  letter-spacing: -0.01em; margin: 36px 0 30px;
 }
-.frame { height: 100%; border: 1px solid rgba(255,255,255,0.09); border-radius: 22px; padding: 110px 64px 0; }
-.kicker { font: 400 22px M; color: #9a9a9a; letter-spacing: 0.04em; display: flex; align-items: center; gap: 14px; }
-.kicker::before { content: ''; width: 11px; height: 11px; border-radius: 50%; background: #3ecf8e; box-shadow: 0 0 12px #3ecf8e; }
-h1 { font: 600 132px/1 F; color: #ececec; letter-spacing: -0.02em; margin: 34px 0 30px; }
-h1 i { color: #c4b5fd; font-style: normal; }
-p { font: 400 34px/1.35 G; color: #b0b0b0; max-width: 980px; }
-.rule { width: 66px; height: 4px; border-radius: 2px; background: #3ecf8e; margin-top: 44px; }
-</style></head><body><div class="frame">
-<div class="kicker">${c.kicker}</div>
-<h1 style="font-size:${c.title.length > 14 ? 104 : 132}px">${c.title}${c.dot ? '<i>.</i>' : ''}</h1>
+h1 em { font-style: italic; font-weight: 400; color: #c4b5fd; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+h1 .cursor { display: inline-block; width: 0.3em; height: 0.6em; background: #3ecf8e; margin-left: 0.1em; vertical-align: 0; }
+p { font: 400 32px/1.38 G; color: #b0b0b0; max-width: 940px; }
+.foot {
+  position: absolute; left: 80px; right: 80px; bottom: 56px;
+  display: flex; justify-content: space-between;
+  padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14);
+  font: 500 18px M; letter-spacing: 0.12em; text-transform: uppercase; color: #8f8f8f;
+}
+</style></head><body>
+<div class="kicker"><b>//</b>${c.kicker}</div>
+<h1 style="font-size:${c.title.length > 14 ? 100 : 128}px">${c.dot ? 'ren<em>doire</em><span class="cursor"></span>' : c.title}</h1>
 <p>${c.line.replace(/-/g, '\u2011')}</p>
-<div class="rule"></div>
-</div></body></html>`;
+<div class="foot"><span>rendoire.com</span><span>${c.dot ? 'Essays · Self-hosting · AI' : c.kicker}</span></div>
+</body></html>`;
 
-const browser = await chromium.launch();
+// Uses Playwright's Chromium; set CHROME_PATH to use another build.
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const c of cards) {
   const out = join(root, 'public', c.file);
