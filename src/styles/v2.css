@@ -1,0 +1,326 @@
+/* ================================================================== */
+/*  rendoire v2: editorial broadcast                                  */
+/*  Same palette, type and signatures. Tighter craft: optical sizes,  */
+/*  one green focal point, hairline grids over boxed cards, grain.    */
+/*  Loaded after global.css; delete the import to roll back.          */
+/* ================================================================== */
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
+
+:root {
+  /* Tonal steps instead of new colours. */
+  --surface3: #1a1a1a;
+  --green-60: rgba(62, 207, 142, 0.6);
+  --green-24: rgba(62, 207, 142, 0.24);
+  --green-10: rgba(62, 207, 142, 0.1);
+  --hair: 1px solid var(--border);
+
+  /* Type */
+  --display-axes: 'SOFT' 50, 'WONK' 0;
+  --track-hero: -0.035em;
+  --track-title: -0.025em;
+  --track-small: -0.01em;
+  --eyebrow-track: 0.14em;
+
+  /* Rhythm: 8px base */
+  --s1: 0.5rem;
+  --s2: 1rem;
+  --s3: 1.5rem;
+  --s4: 2rem;
+  --s6: 3rem;
+  --s8: 4rem;
+  --s12: 6rem;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Display type: optical size + softness on every Fraunces surface    */
+/* ------------------------------------------------------------------ */
+.serif,
+.wordmark,
+.hero-title,
+.section-title,
+.pillar-title,
+.post-title,
+.featured-title,
+.article-title,
+.article-body h2,
+.article-body h3,
+.dir-section-title,
+.savings-teaser-text strong {
+  font-optical-sizing: auto;
+  font-variation-settings: var(--display-axes);
+  font-kerning: normal;
+  font-feature-settings: 'kern', 'liga', 'calt';
+}
+.hero-title {
+  letter-spacing: var(--track-hero);
+  line-height: 0.92;
+}
+.section-title,
+.article-title,
+.featured-title {
+  letter-spacing: var(--track-title);
+  font-weight: 500;
+}
+.article-title {
+  line-height: 1;
+  font-size: clamp(2.6rem, 6.4vw, 4.4rem);
+}
+.post-title {
+  letter-spacing: var(--track-small);
+  line-height: 1.12;
+}
+/* Lavender italics: lighter, slightly wonkier, a hair of space after. */
+:is(.hero-title, .section-title, .article-title, .featured-title, .wordmark) em {
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-weight: 400;
+  padding-right: 0.04em;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Mono: one eyebrow spec, tabular figures everywhere data lives      */
+/* ------------------------------------------------------------------ */
+.section-label,
+.series-kicker {
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-track);
+  font-size: 0.7rem;
+}
+.mono,
+.post-meta,
+.post-card-foot,
+.article-meta,
+.pillar-index,
+.tag {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Hairline grids instead of floating boxed cards                     */
+/* ------------------------------------------------------------------ */
+.post-grid,
+.keep-reading-grid {
+  gap: 1px;
+  background: var(--border);
+  border: var(--hair);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.post-grid > .card,
+.keep-reading-grid > .card {
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+}
+a.card:hover {
+  transform: none;
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+.post-grid > a.card:hover,
+.keep-reading-grid > a.card:hover {
+  background: var(--surface);
+}
+.post-card-media {
+  border-radius: 0;
+}
+.post-card:hover .post-card-media img {
+  transform: none;
+}
+/* Arrow nudges instead of the card lifting. */
+.post-arrow,
+.pillar-link {
+  transition: color 0.2s, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.post-card:hover .post-arrow,
+.pillar-card:hover .pillar-link {
+  transform: translateX(3px);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Essays: a printed page, not a blog template                        */
+/* ------------------------------------------------------------------ */
+.article-wrap {
+  max-width: 42rem;
+}
+.article-body {
+  font-size: 1.125rem;
+  line-height: 1.72;
+  color: #d4d4d4;
+  hanging-punctuation: first last;
+  font-feature-settings: 'kern', 'liga', 'calt', 'ss01';
+}
+.article-body > * + * {
+  margin-top: 1.35rem;
+}
+/* Lede: the first paragraph sets the voice in Fraunces. */
+.article-body > p:first-of-type {
+  font-family: var(--fd);
+  font-optical-sizing: auto;
+  font-variation-settings: var(--display-axes);
+  font-size: 1.42rem;
+  line-height: 1.45;
+  letter-spacing: -0.008em;
+  color: var(--text);
+}
+/* Numbered section heads: mono index above, Fraunces title. */
+.article-body {
+  counter-reset: h2;
+}
+.article-body h2 {
+  counter-increment: h2;
+  font-size: clamp(1.7rem, 3.2vw, 2.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-top: 4rem;
+  padding-top: 1.6rem;
+  border-top: var(--hair);
+}
+.article-body h2::before {
+  content: counter(h2, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.9rem;
+  font-family: var(--fm);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-track);
+  color: var(--green);
+}
+.article-body h3 {
+  font-size: 1.3rem;
+  margin-top: 2.5rem;
+  letter-spacing: var(--track-small);
+}
+.article-body h2 + *,
+.article-body h3 + * {
+  margin-top: 0.9rem;
+}
+/* Pull quote: Fraunces italic, lavender, hanging open-quote. No side bar. */
+.article-body blockquote {
+  position: relative;
+  border: 0;
+  margin: 3.5rem 0;
+  padding: 0;
+  font-family: var(--fd);
+  font-optical-sizing: auto;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.45rem, 2.8vw, 1.85rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--purple);
+}
+.article-body blockquote::before {
+  content: '\201C';
+  position: absolute;
+  left: -0.55em;
+  top: -0.05em;
+  color: var(--green-60);
+}
+.article-body blockquote p + p {
+  margin-top: 0.8rem;
+}
+/* Links: quiet underline that fills green on hover. */
+.article-body a {
+  color: var(--text);
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--green-60);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.15s, color 0.15s;
+}
+.article-body a:hover {
+  color: var(--green);
+  text-decoration-color: var(--green);
+}
+.article-body strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.article-body ul {
+  list-style: none;
+  padding-left: 1.4rem;
+}
+.article-body ul > li {
+  position: relative;
+}
+.article-body ul > li::before {
+  content: '';
+  position: absolute;
+  left: -1.25rem;
+  top: 0.78em;
+  width: 6px;
+  height: 1px;
+  background: var(--green);
+}
+.article-body ol {
+  padding-left: 1.6rem;
+}
+.article-body ol > li::marker {
+  font-family: var(--fm);
+  font-size: 0.85em;
+  color: var(--green);
+}
+.article-body img,
+.article-body pre {
+  border-color: var(--border);
+}
+.article-body pre {
+  background: var(--surface);
+}
+.article-body hr {
+  border: 0;
+  height: auto;
+  margin: 3.5rem 0;
+  text-align: center;
+}
+.article-body hr::after {
+  content: '// //';
+  font-family: var(--fm);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  color: var(--green);
+}
+/* Asides: tonal panel, no coloured side bar. */
+.series-box,
+.article-summary {
+  border-left: var(--hair);
+  background: var(--surface);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Texture: fixed film grain. Kills banding on big near-black fields. */
+/* ------------------------------------------------------------------ */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reading-progress {
+    height: 1px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Small finishes                                                     */
+/* ------------------------------------------------------------------ */
+.tag {
+  border-radius: 3px;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+}
+.nav-links a {
+  font-feature-settings: 'tnum';
+}
+::selection {
+  background: var(--green-24);
+  color: var(--text);
+}
