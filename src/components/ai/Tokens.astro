@@ -1,0 +1,24 @@
+---
+// Stage 04 demo: type text and watch it split into tokens. A rough imitation
+// of byte-pair encoding, not a real tokeniser, and the page says so.
+const sample = 'Tokenisation isn’t magic: unbelievably, it’s mostly reusing common pieces.';
+---
+
+<figure class="toy toy-tokens" id="toy-tokens">
+  <figcaption class="flow-title">See text the way a model does</figcaption>
+  <label class="tok-field">
+    <span class="toy-k">Your text</span>
+    <textarea class="tok-input" rows="3" spellcheck="false">{sample}</textarea>
+  </label>
+  <div class="tok-out" aria-hidden="true"></div>
+  <div class="tok-stats" aria-live="polite">
+    <span><strong class="tok-n">0</strong> tokens</span>
+    <span><strong class="tok-c">0</strong> characters</span>
+    <span><strong class="tok-r">0</strong> characters per token</span>
+  </div>
+  <p class="toy-note">
+    An approximation: common words stay whole, rare ones break into familiar pieces, and a leading
+    space (·) is part of the token. Real tokenisers learn their pieces from data, so exact counts differ.
+    For exact numbers, try <a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">OpenAI’s tokenizer</a>.
+  </p>
+</figure>

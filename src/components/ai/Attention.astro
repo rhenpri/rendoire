@@ -1,0 +1,25 @@
+---
+// Stage 03 demo: pick a word and see how much it attends to each other word.
+// The weights are hand-set to illustrate the idea, not read from a real model.
+const sentence = ['The', 'animal', 'didn’t', 'cross', 'the', 'street', 'because', 'it', 'was', 'too', 'tired'];
+---
+
+<figure class="toy toy-attention" id="toy-attention" data-attention={JSON.stringify(sentence)}>
+  <figcaption class="flow-title">What does “it” refer to?</figcaption>
+  <div class="att-switch" role="radiogroup" aria-label="Last word of the sentence">
+    <span class="toy-k">Ending</span>
+    <button type="button" class="att-end" role="radio" aria-checked="true" data-end="tired">tired</button>
+    <button type="button" class="att-end" role="radio" aria-checked="false" data-end="wide">wide</button>
+  </div>
+  <div class="att-words" role="group" aria-label="Pick a word to see what it attends to">
+    {sentence.map((w, i) => (
+      <button type="button" class="att-word" data-i={i} aria-pressed={i === 7 ? 'true' : 'false'}>
+        <span class="att-bar" aria-hidden="true"><i></i></span>
+        <span class="att-w">{w}</span>
+        <span class="att-pct" aria-hidden="true"></span>
+      </button>
+    ))}
+  </div>
+  <p class="toy-caption" aria-live="polite">Pick any word. The bars show how much it draws on each other word when working out its meaning.</p>
+  <p class="toy-note">Weights are illustrative, set by hand to show the idea. A real model has many attention heads, each looking for something different.</p>
+</figure>

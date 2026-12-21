@@ -1,0 +1,53 @@
+---
+// Stage 01 demo: fit a straight line by hand, or let gradient descent do it
+// one step at a time. Points are fixed so the numbers are the same for everyone.
+const points: [number, number][] = [
+  [0.8, 1.9], [1.5, 2.1], [2.2, 3.4], [2.9, 2.8], [3.6, 4.3], [4.3, 3.9],
+  [5.0, 5.2], [5.7, 4.8], [6.4, 6.3], [7.1, 5.9], [7.8, 7.2], [8.6, 6.8], [9.3, 8.1],
+];
+// Plot area inside a 640×360 viewBox.
+const X0 = 56, X1 = 616, Y0 = 312, Y1 = 28;
+const sx = (x: number) => X0 + (x / 10) * (X1 - X0);
+const sy = (y: number) => Y0 - (y / 10) * (Y0 - Y1);
+const ticks = [0, 2, 4, 6, 8, 10];
+---
+
+<figure class="toy toy-linefit" id="toy-linefit" data-linefit={JSON.stringify(points)}>
+  <figcaption class="flow-title">Train a model by hand</figcaption>
+  <div class="toy-body">
+    <svg class="lf-plot" viewBox="0 0 640 360" role="img" aria-label="Scatter of thirteen points with an adjustable straight line through them">
+      <g class="lf-grid">
+        {ticks.map((t) => <line x1={X0} x2={X1} y1={sy(t)} y2={sy(t)} />)}
+        {ticks.map((t) => <text x={X0 - 14} y={sy(t) + 4} text-anchor="end">{t}</text>)}
+        {ticks.map((t) => <text x={sx(t)} y={Y0 + 24} text-anchor="middle">{t}</text>)}
+      </g>
+      <g class="lf-resid"></g>
+      <line class="lf-line" x1={X0} x2={X1} y1={Y0} y2={Y0} />
+      <g class="lf-points">
+        {points.map(([x, y]) => <circle cx={sx(x)} cy={sy(y)} r="5" />)}
+      </g>
+    </svg>
+    <div class="toy-panel">
+      <p class="toy-lead">The line is the model. Its two settings are the <em>slope</em> and where it crosses the axis. The grey ticks are its errors.</p>
+      <label class="lf-field">
+        <span>Slope <output class="lf-m">0.00</output></span>
+        <input type="range" class="lf-slope" min="-1" max="2" step="0.01" value="0" aria-describedby="lf-help" />
+      </label>
+      <label class="lf-field">
+        <span>Intercept <output class="lf-b">5.00</output></span>
+        <input type="range" class="lf-int" min="-2" max="8" step="0.01" value="5" aria-describedby="lf-help" />
+      </label>
+      <div class="lf-error">
+        <span class="toy-k">Error</span>
+        <strong class="lf-err">0.00</strong>
+        <span class="toy-k lf-steps">0 steps</span>
+      </div>
+      <div class="toy-actions">
+        <button type="button" class="toy-btn lf-step">One learning step</button>
+        <button type="button" class="toy-btn lf-auto">Learn for me</button>
+        <button type="button" class="toy-btn toy-btn-quiet lf-reset">Reset</button>
+      </div>
+      <p class="toy-caption" id="lf-help" aria-live="polite">Drag the sliders to shrink the error, or press “One learning step” to let gradient descent nudge both settings downhill.</p>
+    </div>
+  </div>
+</figure>

@@ -1,0 +1,51 @@
+---
+// A stepped flow diagram in the v2 diagram language: hairline nodes, the
+// current step as a filled green chip, edges ending in a small dot. Columns run
+// left to right, and top to bottom on phones. Works without scripts (all nodes
+// shown, first caption); src/scripts/ai-page.ts adds stepping.
+import type { Flow } from '../../data/ai';
+
+interface Props {
+  flow: Omit<Flow, 'id' | 'title'> & { id?: string; title?: string };
+  /** Smaller variant for the glossary. */
+  compact?: boolean;
+}
+
+const { flow, compact = false } = Astro.props;
+const firstStep = (id: string) => flow.steps.findIndex((s) => s.focus.includes(id));
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<figure
+  class:list={['flow', { 'flow-compact': compact, 'flow-wide': flow.columns.length > 5 }]}
+  id={flow.id}
+  data-flow={JSON.stringify(flow.steps)}
+  style={`--cols:${flow.columns.length}`}
+>
+  {flow.title && (
+    <figcaption class="flow-title">{flow.title}</figcaption>
+  )}
+  <ol class="flow-track">
+    {flow.columns.map((col) => (
+      <li class="flow-col">
+        {col.map((node) => (
+          <button type="button" class="flow-node" data-node={node.id} data-step={firstStep(node.id)}>
+            <span class="flow-label">{node.label}</span>
+            {node.sub && <span class="flow-sub">{node.sub}</span>}
+          </button>
+        ))}
+      </li>
+    ))}
+  </ol>
+  {flow.loop && <p class="flow-loop"><span aria-hidden="true">↺</span> {flow.loop}</p>}
+  <div class="flow-foot">
+    <p class="flow-caption" aria-live="polite"><span class="flow-caption-n">{pad(0)}</span> {flow.steps[0]?.caption}</p>
+    <div class="flow-controls" role="group" aria-label="Steps">
+      <button type="button" class="flow-btn" data-dir="-1" aria-label="Previous step">←</button>
+      {flow.steps.map((_, i) => (
+        <button type="button" class="flow-dot" data-goto={i} aria-label={`Step ${i + 1} of ${flow.steps.length}`} aria-pressed={i === 0 ? 'true' : 'false'}>{pad(i)}</button>
+      ))}
+      <button type="button" class="flow-btn" data-dir="1" aria-label="Next step">→</button>
+    </div>
+  </div>
+</figure>

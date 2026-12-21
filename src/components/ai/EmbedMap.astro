@@ -1,0 +1,45 @@
+---
+// Stage 04 demo: a hand-placed 2D map of meanings. Click a word to see its
+// nearest neighbours. Real embeddings have hundreds of dimensions.
+const words: { w: string; x: number; y: number; g: string }[] = [
+  { w: 'cat', x: 14, y: 30, g: 'animals' },
+  { w: 'kitten', x: 6, y: 20, g: 'animals' },
+  { w: 'dog', x: 28, y: 32, g: 'animals' },
+  { w: 'puppy', x: 26, y: 14, g: 'animals' },
+  { w: 'horse', x: 34, y: 40, g: 'animals' },
+  { w: 'car', x: 74, y: 30, g: 'vehicles' },
+  { w: 'bus', x: 84, y: 22, g: 'vehicles' },
+  { w: 'train', x: 88, y: 36, g: 'vehicles' },
+  { w: 'bicycle', x: 66, y: 44, g: 'vehicles' },
+  { w: 'jaguar', x: 52, y: 32, g: 'both' },
+  { w: 'apple', x: 30, y: 74, g: 'food' },
+  { w: 'banana', x: 20, y: 82, g: 'food' },
+  { w: 'bread', x: 42, y: 84, g: 'food' },
+  { w: 'cheese', x: 48, y: 72, g: 'food' },
+  { w: 'Apple', x: 62, y: 80, g: 'companies' },
+  { w: 'Google', x: 82, y: 80, g: 'companies' },
+  { w: 'Microsoft', x: 86, y: 66, g: 'companies' },
+];
+const X = (x: number) => 24 + x * 5.9;
+const Y = (y: number) => 16 + y * 3.4;
+---
+
+<figure class="toy toy-embed" id="toy-embed" data-embed={JSON.stringify(words)}>
+  <figcaption class="flow-title">A map of meanings</figcaption>
+  <div class="toy-body">
+    <svg class="emb-plot" viewBox="0 0 640 360" role="group" aria-label="Words placed by meaning; similar words sit close together">
+      <g class="emb-links"></g>
+      {words.map((d, i) => (
+        <g class="emb-pt" data-i={i} transform={`translate(${X(d.x)} ${Y(d.y)})`} tabindex="0" role="button" aria-label={d.w} aria-pressed="false">
+          <circle r="5" />
+          {d.x > 70 ? <text x="-10" y="5" text-anchor="end">{d.w}</text> : <text x="10" y="5">{d.w}</text>}
+        </g>
+      ))}
+    </svg>
+    <div class="toy-panel">
+      <p class="toy-lead">Each word is a point. Words used in similar ways sit close together, so <em>nearby means similar</em>.</p>
+      <p class="toy-caption" aria-live="polite">Pick a word to see its three nearest neighbours. Try “jaguar”, then the two kinds of “apple”.</p>
+      <p class="toy-note">Placed by hand in two dimensions for illustration. Real embeddings have hundreds of dimensions, and search by meaning is “find the nearest points”.</p>
+    </div>
+  </div>
+</figure>
