@@ -8,6 +8,7 @@ import Subscribe from '../components/Subscribe.astro';
 import MiniViz from '../components/MiniViz.astro';
 import { getPosts } from '../lib/blog';
 import { site, person, author } from '../config';
+import { subscriptions, owning, defaultHorizon, currencies, defaultCurrency } from '../data/savings';
 
 const posts = await getPosts();
 const featured = posts.find((p) => p.featured) ?? posts[0];
@@ -40,6 +41,16 @@ const pillars = [
   },
 ];
 
+// The savings strip quotes the calculator's own example: ticked rows only, the
+// default horizon and currency. Change the data and this follows.
+const months = defaultHorizon * 12;
+const renting = subscriptions.filter((s) => s.on).reduce((sum, s) => sum + s.price, 0) * months;
+const hardware = owning.find((o) => o.id === 'hardware')?.value ?? 0;
+const running = owning.find((o) => o.id === 'running')?.value ?? 0;
+const owned = hardware + running * months;
+const symbol = currencies.find((c) => c.id === defaultCurrency)?.symbol ?? '';
+const money = (n: number) => `${symbol}${Math.round(n).toLocaleString('en-GB')}`;
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -71,12 +82,16 @@ const jsonLd = {
       <section class="container home-featured" aria-label="Latest essay">
         <a href={`/blog/${featured.slug}/`} class="featured-card">
           <div class="featured-body">
-            <span class="featured-kicker">Latest essay</span>
-            <h2 class="featured-title">{featured.title}</h2>
+            <span class="featured-kicker"><span class="slash" aria-hidden="true">//</span> Latest essay</span>
+            {/* The cover carries the title; keep it for screen readers and when there is no cover. */}
+            <h2 class:list={['featured-title', { 'visually-hidden': featured.cover }]}>{featured.title}</h2>
             {featured.description && <p class="featured-desc">{featured.description}</p>}
-            <div class="post-meta" style="margin-bottom:0;">
-              <time datetime={featured.pubDate.toISOString()}>{featured.dateLabel}</time>
-              <span>{featured.readingTime}</span>
+            <div class="featured-foot">
+              <span class="post-meta">
+                <time datetime={featured.pubDate.toISOString()}>{featured.dateLabel}</time>
+                <span>{featured.readingTime}</span>
+              </span>
+              <span class="featured-read" aria-hidden="true">Read the essay <span class="arrow">→</span></span>
             </div>
           </div>
           {featured.cover && (
@@ -112,16 +127,16 @@ const jsonLd = {
     </nav>
 
     <section class="container home-savings">
-      <a href="/savings/" class="savings-teaser">
-        <span class="savings-spark" aria-hidden="true">
-          <i class="spark-bar spark-subs"></i>
-          <i class="spark-bar spark-own"></i>
+      <a href="/savings/" class="savings-row">
+        <span class="savings-label"><span class="slash" aria-hidden="true">//</span> Renting vs owning</span>
+        <span class="savings-figure">
+          <strong>{money(renting - owned)}</strong>
+          <span>kept over {defaultHorizon} years</span>
         </span>
-        <span class="savings-teaser-text">
-          <strong>Renting vs owning</strong>
-          <span>What subscriptions add up to over the years, against running the same things yourself.</span>
+        <span class="savings-detail">
+          {money(renting)} in subscriptions against {money(owned)} to own and run the same things, at the example prices. Yours will differ.
         </span>
-        <span class="pillar-link" aria-hidden="true">Work it out →</span>
+        <span class="savings-cta" aria-hidden="true">Work out yours <span class="arrow">→</span></span>
       </a>
     </section>
 

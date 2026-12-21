@@ -9,8 +9,8 @@ const ctx = canvas?.getContext('2d');
 if (canvas && ctx) {
   const COLS = 24;
   const ROWS = 13;
-  const LOOSE = [196, 181, 253]; // --purple
-  const SET = [62, 207, 142]; // --green
+  const LOOSE = [176, 176, 176]; // --text-muted: grey while loose
+  const SET = [62, 207, 142]; // --green: only once the grid is set
 
   // Timeline, in seconds.
   const DRIFT = 4;
@@ -92,7 +92,7 @@ if (canvas && ctx) {
       // Loose: dots swell and brighten as they rise. Set: a pulse runs
       // through the rows, with the odd dot staying dim, like activity lights.
       const base = Math.max(1.1, pitch * 0.1);
-      const looseAlpha = 0.28 + 0.55 * ((lift + 1) / 2);
+      const looseAlpha = 0.2 + 0.45 * ((lift + 1) / 2);
       const pulse = 0.5 + 0.5 * Math.sin(time * 1.6 - d.col * 0.32 - d.row * 0.9);
       const setAlpha = d.blink < 0.12 ? 0.22 : 0.42 + 0.5 * pulse;
       const alpha = looseAlpha + (setAlpha - looseAlpha) * p;

@@ -10,6 +10,17 @@ const bookByTitle = new Map(books.map((b) => [b.title, b]));
 const groups = ['Core', 'Architecture', 'Ops'];
 
 const pubLabel = (p: string) => (p === 'oreilly' ? 'O\u2019Reilly' : p === 'manning' ? 'Manning' : 'Independent');
+
+// Books grouped by the stage of the path that uses them, in path order. The
+// first three of the path are marked as the place to start.
+const shelf = stages.map((stage) => ({
+  stage,
+  books: stage.bookTitles.map((t) => bookByTitle.get(t)).filter((b): b is (typeof books)[number] => Boolean(b)),
+}));
+const startHere = new Set(shelf.flatMap((g) => g.books).slice(0, 3).map((b) => b.title));
+const shelved = new Set(shelf.flatMap((g) => g.books.map((b) => b.title)));
+const unshelved = books.filter((b) => !shelved.has(b.title));
+if (unshelved.length) shelf.push({ stage: { id: 'also', label: '··', title: 'Also worth reading', why: '', bookTitles: [] }, books: unshelved });
 ---
 
 <BaseLayout
@@ -28,96 +39,88 @@ const pubLabel = (p: string) => (p === 'oreilly' ? 'O\u2019Reilly' : p === 'mann
       stack — paired with the books that actually teach, not just sell.
     </p>
 
-    <!-- Visualization -->
+    <!-- Diagram: tokens in, through the model, tokens out. -->
     <div class="model-viz" aria-hidden="true">
-      <svg viewBox="0 0 840 150" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of tokens flowing through a model">
-        <defs>
-          <linearGradient id="flowGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="var(--green)" stop-opacity="0.1" />
-            <stop offset="50%" stop-color="var(--purple)" />
-            <stop offset="100%" stop-color="var(--green)" stop-opacity="0.1" />
-          </linearGradient>
-        </defs>
-
-        <g class="viz-token" style="animation-delay:0s">
-          <circle cx="50" cy="30" r="7" fill="var(--green)" />
-          <circle cx="50" cy="75" r="7" fill="var(--green)" />
-          <circle cx="50" cy="120" r="7" fill="var(--green)" />
+      <svg viewBox="0 0 840 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="mv-dots">
+          {[50, 90].map((x, i) => [30, 75, 120].map((y) => <circle cx={x} cy={y} r="4" fill={i ? '#ececec' : '#8f8f8f'} />))}
         </g>
-        <g class="viz-token" style="animation-delay:0.4s">
-          <circle cx="110" cy="30" r="7" fill="var(--green)" />
-          <circle cx="110" cy="75" r="7" fill="var(--green)" />
-          <circle cx="110" cy="120" r="7" fill="var(--green)" />
+        <g class="mv-edges" stroke="rgba(255,255,255,0.18)" stroke-width="1">
+          <path pathLength="1" style="--d:0ms" d="M110 30 C 230 30, 250 65, 339 65" />
+          <path pathLength="1" style="--d:60ms" d="M110 75 L 339 75" />
+          <path pathLength="1" style="--d:120ms" d="M110 120 C 230 120, 250 85, 339 85" />
+          <path pathLength="1" style="--d:420ms" d="M495 65 C 590 65, 610 30, 710 30" />
+          <path pathLength="1" style="--d:480ms" d="M495 75 L 710 75" />
+          <path pathLength="1" style="--d:540ms" d="M495 85 C 590 85, 610 120, 710 120" />
         </g>
-
-        <path d="M170 30 C 240 30, 280 75, 340 75" stroke="url(#flowGrad)" stroke-width="1.5" class="viz-flow" />
-        <path d="M170 120 C 240 120, 280 75, 340 75" stroke="url(#flowGrad)" stroke-width="1.5" class="viz-flow" style="animation-delay:0.3s" />
-        <path d="M170 75 L 340 75" stroke="url(#flowGrad)" stroke-width="1.5" class="viz-flow" style="animation-delay:0.15s" />
-
-        <rect x="345" y="35" width="150" height="80" rx="8" stroke="var(--purple)" stroke-width="1.5" fill="rgba(196,181,253,0.05)" />
-        <text x="420" y="80" text-anchor="middle" fill="var(--purple)" font-family="var(--fm)" font-size="11" letter-spacing="2">MODEL</text>
-        <g class="viz-pulse">
-          <rect x="345" y="35" width="150" height="80" rx="8" stroke="var(--purple)" stroke-width="1.5" fill="none" />
+        <g class="mv-ends" fill="#b0b0b0">
+          <circle style="--d:300ms" cx="339" cy="65" r="2.5" /><circle style="--d:340ms" cx="339" cy="75" r="2.5" /><circle style="--d:380ms" cx="339" cy="85" r="2.5" />
+          <circle style="--d:720ms" cx="710" cy="30" r="2.5" /><circle style="--d:760ms" cx="710" cy="75" r="2.5" /><circle style="--d:800ms" cx="710" cy="120" r="2.5" />
         </g>
-
-        <path d="M495 75 C 560 75, 600 30, 670 30" stroke="url(#flowGrad)" stroke-width="1.5" class="viz-flow" style="animation-delay:0.45s" />
-        <path d="M495 75 C 560 75, 600 75, 670 75" stroke="url(#flowGrad)" stroke-width="1.5" class="viz-flow" style="animation-delay:0.15s" />
-        <path d="M495 75 C 560 75, 600 120, 670 120" stroke="url(#flowGrad)" stroke-width="1.5" class="viz-flow" style="animation-delay:0.6s" />
-
-        <g class="viz-token" style="animation-delay:0.5s">
-          <circle cx="730" cy="30" r="7" fill="var(--purple)" />
-          <circle cx="730" cy="75" r="7" fill="var(--purple)" />
-          <circle cx="730" cy="120" r="7" fill="var(--purple)" />
+        <g class="mv-node">
+          <rect x="345" y="50" width="150" height="50" rx="4" fill="var(--green)" />
+          <text x="420" y="79" text-anchor="middle" fill="#03130c" font-family="var(--fm)" font-size="11" font-weight="500" letter-spacing="2.2">MODEL</text>
         </g>
-        <g class="viz-token" style="animation-delay:0.8s">
-          <circle cx="790" cy="30" r="7" fill="var(--purple)" />
-          <circle cx="790" cy="75" r="7" fill="var(--purple)" />
-          <circle cx="790" cy="120" r="7" fill="var(--purple)" />
+        <g class="mv-out">
+          {[750, 790].map((x, i) => [30, 75, 120].map((y) => <circle cx={x} cy={y} r="4" fill={i ? '#8f8f8f' : '#ececec'} />))}
+        </g>
+        <g font-family="var(--fm)" font-size="10" letter-spacing="1.6" fill="#8f8f8f">
+          <text x="70" y="162" text-anchor="middle">TOKENS IN</text>
+          <text x="420" y="162" text-anchor="middle">NEXT TOKEN, ONE AT A TIME</text>
+          <text x="770" y="162" text-anchor="middle">TOKENS OUT</text>
         </g>
       </svg>
     </div>
 
-    <!-- Learning path -->
+    <!-- Learning path: five stages in order. The container reveals, never the cells. -->
     <section style="margin-top: 4rem;">
       <div class="section-label">Learning path</div>
       <h2 class="section-title" style="font-size:2.2rem;">From zero to <em>agents</em></h2>
-      <div class="path-list">
+      <ol class="path-steps reveal">
         {stages.map((stage) => (
-          <div class="path-stage reveal">
-            <div class="path-num">{stage.label}</div>
-            <div class="path-body">
+          <li>
+            <a href={`#shelf-${stage.id}`} class="path-step">
+              <span class="path-num">{stage.label}</span>
               <h3>{stage.title}</h3>
               <p>{stage.why}</p>
-              <div class="path-books">
-                {stage.bookTitles.map((t) => {
-                  const b = bookByTitle.get(t);
-                  return b
-                    ? <a href={withRef(b.url)} target="_blank" rel={bookRel} class="path-book">{t}</a>
-                    : <span class="path-book">{t}</span>;
-                })}
-              </div>
-            </div>
-          </div>
+              <span class="path-count">{stage.bookTitles.length} books <span class="arrow" aria-hidden="true">↓</span></span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
 
-    <!-- Books -->
-    <section style="margin-top: 4.5rem;">
+    <!-- Books: one ruled list, grouped by stage of the path. -->
+    <section style="margin-top: 4.5rem;" id="books">
       <div class="section-label">The books</div>
       <h2 class="section-title" style="font-size:2.2rem;">Worth the <em>shelf space</em></h2>
-      <div class="book-grid">
-        {books.map((book) => (
-          <a href={withRef(book.url)} target="_blank" rel={bookRel} class="card book-card">
-            <div class="book-top">
-              <span class={`book-publisher ${book.publisher === 'oreilly' ? 'pub-oreilly' : 'pub-other'}`}>{pubLabel(book.publisher)}</span>
-              <span class="book-year">{book.year}</span>
-            </div>
-            <h3 class="book-title">{book.title}</h3>
-            <span class="book-author">by {book.author}</span>
-            <p class="book-blurb">{book.blurb}</p>
-            <span class="book-link">View book ↗</span>
-          </a>
+      <div class="shelf">
+        {shelf.map(({ stage, books: list }) => (
+          <section class="shelf-group" id={`shelf-${stage.id}`} aria-labelledby={`shelf-h-${stage.id}`}>
+            <h3 class="shelf-head" id={`shelf-h-${stage.id}`}>
+              <span class="shelf-num">{stage.label}</span>
+              <span>{stage.title}</span>
+            </h3>
+            <ul class="shelf-list">
+              {list.map((book) => (
+                <li>
+                  <a href={withRef(book.url)} target="_blank" rel={bookRel} class="shelf-row">
+                    <span class="shelf-title">
+                      {startHere.has(book.title) && <span class="shelf-start">Start here</span>}
+                      <span class="shelf-name">{book.title}</span>
+                      <span class="shelf-author">{book.author}</span>
+                    </span>
+                    <span class="shelf-blurb">{book.blurb}</span>
+                    <span class="shelf-meta">
+                      <span>{pubLabel(book.publisher)}</span>
+                      <span class="shelf-year">{book.year}</span>
+                    </span>
+                    <span class="shelf-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
       </div>
       {hasReferral && (
@@ -158,7 +161,7 @@ const pubLabel = (p: string) => (p === 'oreilly' ? 'O\u2019Reilly' : p === 'mann
   .model-viz {
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 1rem;
+    padding: 1.5rem 1rem 1rem;
     overflow: hidden;
   }
   .model-viz svg {
@@ -166,48 +169,32 @@ const pubLabel = (p: string) => (p === 'oreilly' ? 'O\u2019Reilly' : p === 'mann
     height: auto;
     display: block;
   }
-  .viz-token circle {
-    opacity: 0.4;
-    animation: vizPulse 2.6s ease-in-out infinite;
+  /* Arrival only: edges draw in, end dots land, then nothing moves again.
+     The resting state is the finished diagram, so no-animation shows it whole. */
+  .mv-edges path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
   }
-  @keyframes vizPulse {
-    0%,
-    100% {
-      opacity: 0.22;
+  @media (prefers-reduced-motion: no-preference) {
+    .mv-edges path {
+      animation: mv-draw 520ms cubic-bezier(0.05, 0.7, 0.1, 1) var(--d) both;
     }
-    50% {
-      opacity: 0.9;
+    .mv-ends circle,
+    .mv-out {
+      animation: mv-land 360ms cubic-bezier(0.05, 0.7, 0.1, 1) var(--d, 820ms) both;
     }
-  }
-  .viz-flow {
-    stroke-dasharray: 6 8;
-    animation: vizFlow 1.6s linear infinite;
-  }
-  @keyframes vizFlow {
-    to {
-      stroke-dashoffset: -28;
+    .mv-node {
+      animation: mv-land 360ms cubic-bezier(0.05, 0.7, 0.1, 1) 200ms both;
     }
   }
-  .viz-pulse {
-    animation: vizBox 2.6s ease-in-out infinite;
-    transform-origin: 420px 75px;
-  }
-  @keyframes vizBox {
-    0%,
-    100% {
-      opacity: 0.15;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.5;
-      transform: scale(1.02);
+  @keyframes mv-draw {
+    from {
+      stroke-dashoffset: 1;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .viz-token circle,
-    .viz-flow,
-    .viz-pulse {
-      animation: none !important;
+  @keyframes mv-land {
+    from {
+      opacity: 0;
     }
   }
 </style>
