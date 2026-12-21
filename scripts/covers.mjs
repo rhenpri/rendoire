@@ -10,7 +10,7 @@
 
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,17 +37,23 @@ const COVERS = {
   'the-light-switch-wins': { glyph: 'cloud', kicker: 'Self-hosting', accent: 1 },
   'your-network-has-a-landlord': { glyph: 'nn', kicker: 'Self-hosting · Taking my devices back', accent: 1 },
   'the-pocket-terminal': { glyph: 'llm', kicker: 'AI · Taking my devices back', accent: 1 },
+  'token-maxxing-pandemic': { glyph: 'token', kicker: 'AI · Between the model and the real world', accent: 1 },
+  'attention-vs-intention-how-we-lost-the-plot': { glyph: 'embedding', kicker: 'Software · Culture', accent: 1, title: 'Attention vs. Intention' },
+  'i-just-broke-my-kindle-and-it-got-way-better': { glyph: 'os', kicker: 'Self-hosting · Taking my devices back', accent: 3, title: 'I Just Broke My Kindle & It Got Way Better' },
+  'i-used-a-dumb-phone-for-a-month-with-a-modern-twist': { glyph: 'context', kicker: 'Digital minimalism · Taking my devices back', accent: 2, title: 'I Used a Dumb Phone for a Month' },
+  'reclaiming-your-digital-autonomy-practical-self-hosting-in-an-age-of-surveillance-and-gamification': { glyph: 'infra', kicker: 'Self-hosting · Taking my devices back', accent: 2, title: 'Reclaiming Your Digital Autonomy' },
 };
 
 const font = (pkg, file) =>
   `data:font/woff2;base64,${readFileSync(join(root, 'node_modules', pkg, 'files', file)).toString('base64')}`;
 
 // Pull the glyph SVG bodies straight out of the component, so covers match the site.
+// Lavender is for italic type only, so glyph parts drawn in it go grey here.
 const miniviz = readFileSync(join(root, 'src/components/MiniViz.astro'), 'utf8');
 const glyph = (key) => {
   const m = new RegExp(`^\\s+${key}: \`([\\s\\S]*?)\`,$`, 'm').exec(miniviz);
   if (!m) throw new Error(`no MiniViz glyph "${key}"`);
-  return m[1];
+  return m[1].replaceAll('var(--purple)', '#8f8f8f');
 };
 
 const titleOf = (slug) => {
@@ -57,39 +63,58 @@ const titleOf = (slug) => {
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
+// v2 "editorial broadcast": flat black, one green focal point (the last words
+// of the title), hairline structure, mono labels. No gradients or glow.
 const page = ({ title, kicker, glyphSvg, accent }) => {
   const words = title.split(' ');
   const head = esc(words.slice(0, words.length - accent).join(' '));
   const tail = esc(words.slice(words.length - accent).join(' '));
-  const size = title.length > 34 ? 104 : title.length > 22 ? 122 : 140;
+  const size = title.length > 34 ? 100 : title.length > 22 ? 118 : 136;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face { font-family: F; src: url(${font('@fontsource-variable/fraunces', 'fraunces-latin-wght-normal.woff2')}); font-weight: 100 900; }
-@font-face { font-family: M; src: url(${font('@fontsource/ibm-plex-mono', 'ibm-plex-mono-latin-400-normal.woff2')}); }
+@font-face { font-family: F; src: url(${font('@fontsource-variable/fraunces', 'fraunces-latin-full-normal.woff2')}); font-weight: 100 900; }
+@font-face { font-family: M; src: url(${font('@fontsource/ibm-plex-mono', 'ibm-plex-mono-latin-500-normal.woff2')}); }
 * { margin: 0; box-sizing: border-box; }
 html, body { width: 1600px; height: 900px; }
 body {
-  --green: #3ecf8e; --purple: #c4b5fd; --red: #f87171;
-  display: grid; grid-template-columns: 1fr 560px; align-items: center; gap: 40px;
+  --green: #3ecf8e;
+  position: relative;
+  display: grid; grid-template-columns: 1fr 500px; align-items: center; gap: 64px;
   padding: 0 100px;
-  background:
-    radial-gradient(900px 600px at 10% 0%, rgba(62, 207, 142, 0.08), transparent 70%),
-    radial-gradient(900px 600px at 100% 100%, rgba(196, 181, 253, 0.07), transparent 70%),
-    #0a0a0a;
+  background: #0a0a0a;
+  color: #ececec;
 }
-.kicker { font: 400 24px M; letter-spacing: 0.14em; text-transform: uppercase; color: #8f8f8f; padding-bottom: 14px; border-bottom: 2px solid var(--green); display: inline-block; }
-h1 { font: 600 ${size}px/1.02 F; letter-spacing: -0.02em; color: #ececec; margin-top: 44px; }
+.kicker { font: 500 22px M; letter-spacing: 0.14em; text-transform: uppercase; color: #8f8f8f; }
+.kicker b { font-weight: 500; color: var(--green); margin-right: 14px; }
+h1 {
+  font: 500 ${size}px/1.02 F;
+  font-optical-sizing: auto;
+  font-variation-settings: 'SOFT' 50, 'WONK' 0;
+  letter-spacing: -0.008em;
+  margin-top: 40px;
+  text-wrap: balance;
+}
 h1 em { font-style: normal; color: var(--green); }
-.mark { font: 400 22px M; color: #6f6f6f; margin-top: 48px; letter-spacing: 0.08em; }
-.panel { height: 560px; border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; background: #101010; display: grid; place-items: center; }
-.panel svg { width: 460px; height: auto; }
+.foot {
+  position: absolute; left: 100px; right: 100px; bottom: 64px;
+  display: flex; justify-content: space-between;
+  padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.14);
+  font: 500 20px M; letter-spacing: 0.12em; text-transform: uppercase; color: #8f8f8f;
+}
+.panel { height: 500px; border: 1px solid rgba(255,255,255,0.14); border-radius: 6px; background: #101010; display: grid; place-items: center; }
+.panel svg { width: 400px; height: auto; }
 </style></head><body>
-<div><span class="kicker">${esc(kicker)}</span><h1>${head} <em>${tail}</em></h1><div class="mark">rendoire.com</div></div>
+<div><span class="kicker"><b>//</b>${esc(kicker)}</span><h1>${head} <em>${tail}</em></h1></div>
 <div class="panel"><svg viewBox="0 0 120 80" fill="none">${glyphSvg}</svg></div>
+<div class="foot"><span>rendoire.com</span><span>Essay</span></div>
 </body></html>`;
 };
 
-const slugs = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(COVERS);
-const browser = await chromium.launch();
+// With no arguments, every listed post that still exists.
+const slugs = process.argv.slice(2).length
+  ? process.argv.slice(2)
+  : Object.keys(COVERS).filter((slug) => existsSync(join(root, 'src/content/blog', `${slug}.md`)));
+// Uses Playwright's Chromium; set CHROME_PATH to use another build.
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const tab = await browser.newPage({ viewport: { width: 1600, height: 900 } });
 for (const slug of slugs) {
   const c = COVERS[slug];

@@ -4,8 +4,6 @@ description: "A 2013 Paperwhite, no Amazon account, and a reading life that now 
 pubDate: 2026-11-22
 tags: ["kindle", "self-hosting", "digital-minimalism", "reading"]
 cover: "../../assets/blog/i-just-broke-my-kindle-and-it-got-way-better/cover.webp"
-coverAlt: "A Kindle Paperwhite showing a page of Alice in Wonderland, beside the title I just broke my Kindle and it got way better"
-coverCredit: "Cover adapted from a photo by Frmorrison (Wikimedia Commons, CC BY-SA 3.0). This cover is shared under the same licence."
 series: owning-it
 summary: "I jailbroke a 2013 Paperwhite, dropped the Amazon account and moved my library onto my own server. Every morning it now delivers the weather, my calendar and the news, and my highlights go straight into my notes. It takes an evening and carries a small risk, and it is a project you maintain, not a gadget you buy."
 draft: false
@@ -210,4 +208,4 @@ Everything you need is on [kindlemodding.org](https://kindlemodding.org/):
 
 ---
 
-*Image credits: E-reader photo by freestocks.org (CC0). Kindle Paperwhite photo (also on the cover) by Frmorrison, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kindle_Paperwhite_WiFi.jpg) (CC BY-SA 3.0). The Long Room, Trinity College Dublin, by Diliff, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg) (CC BY-SA 4.0), cropped. Diagrams, cover and the dummy-data screens are my own. Jailbreak methods and steps: the [Kindle Modding wiki](https://kindlemodding.org/).*
+*Image credits: E-reader photo by freestocks.org (CC0). Kindle Paperwhite photo by Frmorrison, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kindle_Paperwhite_WiFi.jpg) (CC BY-SA 3.0). The Long Room, Trinity College Dublin, by Diliff, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg) (CC BY-SA 4.0), cropped. Diagrams, cover and the dummy-data screens are my own. Jailbreak methods and steps: the [Kindle Modding wiki](https://kindlemodding.org/).*
