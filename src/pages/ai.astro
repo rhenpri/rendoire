@@ -139,15 +139,15 @@ if (unshelved.length) shelf.push({ stage: { id: 'also', label: '··', title: 'A
         {groups.map((group) => (
           <div class="glossary-group">
             <h3>{group}</h3>
-            <div class="glossary-grid">
+            <dl class="gloss-list">
               {glossary.filter((t) => t.group === group).map((term) => (
-                <div class="card reveal">
+                <div class="gloss-row">
                   <MiniViz variant={term.viz} class="term-viz" />
-                  <div class="term-word">{term.term}</div>
-                  <p class="term-def">{term.def}</p>
+                  <dt class="term-word">{term.term}</dt>
+                  <dd class="term-def">{term.def}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         ))}
       </div>

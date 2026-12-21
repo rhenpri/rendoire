@@ -89,12 +89,12 @@ if (canvas && ctx) {
         y += (dy / dist) * push;
       }
 
-      // Loose: dots swell and brighten as they rise. Set: a pulse runs
-      // through the rows, with the odd dot staying dim, like activity lights.
+      // Loose: dots swell and brighten as they rise. Set: the grid
+      // holds steady, with the odd dot staying dim.
       const base = Math.max(1.1, pitch * 0.1);
       const looseAlpha = 0.2 + 0.45 * ((lift + 1) / 2);
-      const pulse = 0.5 + 0.5 * Math.sin(time * 1.6 - d.col * 0.32 - d.row * 0.9);
-      const setAlpha = d.blink < 0.12 ? 0.22 : 0.42 + 0.5 * pulse;
+      // Once set, a dot holds still: one settle, no repeating pulse.
+      const setAlpha = d.blink < 0.12 ? 0.24 : 0.82;
       const alpha = looseAlpha + (setAlpha - looseAlpha) * p;
       const radius = base * (1 + 0.75 * lift);
       const c = LOOSE.map((v, i) => Math.round(v + (SET[i] - v) * p));

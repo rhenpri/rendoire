@@ -949,3 +949,89 @@ svg:is(.pillar-viz, .term-viz, .cat-viz) {
     grid-row: 1;
   }
 }
+
+/* ---- AI: glossary as a ruled list (no empty cells on odd counts). - */
+.glossary-group h3 {
+  padding-bottom: 0.8rem;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--border-strong);
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-track);
+}
+.gloss-list {
+  margin: 0;
+}
+.gloss-row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 15rem) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 1rem 0.25rem;
+  border-bottom: var(--hair);
+}
+.gloss-row .term-viz {
+  width: 72px;
+  margin: 0;
+  opacity: 0.9;
+}
+.gloss-row .term-word {
+  margin: 0;
+  font-optical-sizing: auto;
+  font-variation-settings: var(--display-axes);
+  font-size: 1.15rem;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+}
+.gloss-row .term-def {
+  margin: 0;
+  font-size: 0.88rem;
+}
+@media (max-width: 720px) {
+  .gloss-row {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 0.4rem 1rem;
+    align-items: start;
+  }
+  .gloss-row .term-viz {
+    width: 52px;
+    grid-row: 1 / span 2;
+  }
+  .gloss-row .term-def {
+    grid-column: 2;
+  }
+}
+
+/* ---- Post cards: the cover carries the title. --------------------- */
+.post-card-media {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 1.25rem;
+}
+.post-card-media img {
+  opacity: 1;
+}
+.post-card .post-desc {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+/* Hairline grids: each cell draws its own 1px edge, so an empty slot at
+   the end of an odd row stays background, not a grey block. */
+.post-grid,
+.keep-reading-grid {
+  background: var(--bg);
+}
+.post-grid > .card,
+.keep-reading-grid > .card {
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+/* Numbered lists in essays: the reset strips markers; bring them back
+   as the site's 01 02 03. */
+.article-body ol {
+  list-style: decimal-leading-zero;
+  padding-left: 2.2rem;
+}
+.article-body ol > li::marker {
+  font-variant-numeric: tabular-nums slashed-zero;
+}

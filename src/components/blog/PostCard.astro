@@ -30,7 +30,8 @@ const { post, level: Title = 'h3' } = Astro.props;
     <span>{post.readingTime}</span>
   </div>
 
-  <Title class="post-title">{post.title}</Title>
+  {/* A cover carries the title; keep the heading for screen readers. */}
+  <Title class:list={['post-title', { 'visually-hidden': post.cover }]}>{post.title}</Title>
   {post.description && <p class="post-desc">{post.description}</p>}
 
   <div class="post-card-foot">
