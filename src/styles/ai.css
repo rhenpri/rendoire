@@ -84,7 +84,7 @@
   font-variant-numeric: tabular-nums slashed-zero;
 }
 .journey-nav a[aria-current] .jn-num {
-  color: var(--green);
+  color: var(--text);
 }
 .journey-progress {
   position: absolute;
@@ -132,7 +132,7 @@
   font-size: 6.5rem;
   line-height: 0.78;
   letter-spacing: -0.02em;
-  color: #1c1c1c;
+  color: var(--surface3);
   font-variant-numeric: lining-nums;
   user-select: none;
 }
@@ -206,7 +206,7 @@
   top: 1.85rem;
   width: 0.65rem;
   height: 1px;
-  background: var(--green);
+  background: var(--mid);
 }
 .stage-lists {
   display: grid;
@@ -412,9 +412,18 @@
 .toy-btn:focus-visible,
 .att-word:focus-visible,
 .att-end:focus-visible,
-.gloss-tab:focus-visible {
-  outline: 1px solid var(--green);
+.gloss-tab:focus-visible,
+.res-row:focus-visible,
+.gloss-try:focus-visible,
+.journey-nav a:focus-visible,
+.toy input[type='range']:focus-visible,
+.toy-note a:focus-visible {
+  outline: 2px solid var(--green);
   outline-offset: 3px;
+}
+.tok-input:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
 }
 .flow-loop {
   margin: -0.6rem 0 1.2rem;
@@ -446,7 +455,7 @@
   font-family: var(--fm);
   font-size: 0.72rem;
   font-weight: 500;
-  color: var(--green);
+  color: var(--muted);
   margin-right: 0.5rem;
   font-variant-numeric: tabular-nums slashed-zero;
 }
@@ -474,18 +483,24 @@
     color var(--t-fast) var(--ease-std),
     border-color var(--t-fast) var(--ease-std);
 }
+/* Exactly one current step; visited steps are quieter; hover only lifts
+   the text, so it never looks like a second selection. */
 .flow-btn:hover:not(:disabled),
 .flow-dot:hover {
   color: var(--text);
-  border-color: var(--border-strong);
+}
+.flow-dot.is-visited {
+  color: var(--muted);
+  border-color: transparent;
+  background: var(--surface2);
 }
 .flow-dot[aria-pressed='true'] {
-  color: var(--text);
-  background: var(--surface3);
-  border-color: rgba(255, 255, 255, 0.32);
+  color: #03130c;
+  background: var(--text);
+  border-color: var(--text);
 }
 .flow-btn:disabled {
-  opacity: 0.35;
+  opacity: 0.7;
   cursor: default;
 }
 .flow:not(.is-live) .flow-controls {
@@ -645,7 +660,7 @@
 }
 .toy input[type='range'] {
   width: 100%;
-  accent-color: var(--green);
+  accent-color: var(--muted);
 }
 .lf-error {
   display: flex;
@@ -807,10 +822,11 @@
   color: var(--mid);
 }
 .tok-0 {
-  background: #222;
+  background: var(--surface3);
 }
 .tok-1 {
-  background: #2e2e2e;
+  background: var(--surface2);
+  border-color: rgba(255, 255, 255, 0.09);
 }
 .tok-2 {
   background: var(--bg);
@@ -859,8 +875,9 @@
   fill: var(--muted);
   transition: fill var(--t-med) var(--ease-std), opacity var(--t-med) var(--ease-std);
 }
-.emb-pt.is-far {
-  opacity: 0.32;
+.emb-pt.is-far circle,
+.emb-pt.is-far text {
+  fill: var(--mid);
 }
 .emb-pt.is-near circle,
 .emb-pt.is-near text {
@@ -879,7 +896,7 @@
 }
 .emb-pt:focus-visible circle {
   stroke: var(--green);
-  stroke-width: 2;
+  stroke-width: 2.5;
   stroke-opacity: 1;
   r: 8;
 }
@@ -896,18 +913,20 @@
 }
 .gloss-explorer {
   display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr);
-  gap: 3.5rem;
-  align-items: start;
+  gap: 2.5rem;
 }
+/* Terms wrap in groups above the panel, so the panel never sits in a void. */
 .gloss-index {
   display: flex;
-  flex-direction: column;
-  position: sticky;
-  top: 96px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: var(--hair);
 }
 .gloss-group {
-  margin: 1.4rem 0 0.5rem;
+  flex-basis: 100%;
+  margin: 1rem 0 0.2rem;
   font-family: var(--fm);
   font-size: 0.66rem;
   font-weight: 500;
@@ -919,30 +938,28 @@
   margin-top: 0;
 }
 .gloss-tab {
-  padding: 0.34rem 0.8rem;
-  text-align: left;
+  padding: 0.4rem 0.75rem;
   font: inherit;
   font-size: 0.86rem;
   color: var(--muted);
   background: none;
-  border: 0;
-  border-left: 1px solid var(--border);
+  border: var(--hair);
+  border-radius: 4px;
   cursor: pointer;
   transition: color var(--t-fast) var(--ease-std), background var(--t-fast) var(--ease-std), border-color var(--t-fast) var(--ease-std);
 }
 .gloss-tab:hover {
   color: var(--text);
+  border-color: rgba(255, 255, 255, 0.32);
 }
+/* Selected term in white: the panel's diagram keeps the one green chip. */
 .gloss-tab[aria-selected='true'] {
-  color: var(--text);
-  background: var(--surface);
-  border-left-color: var(--green);
+  color: var(--bg);
+  background: var(--text);
+  border-color: var(--text);
 }
 .gloss-explorer:not(.is-live) .gloss-index {
   display: none;
-}
-.gloss-explorer:not(.is-live) {
-  grid-template-columns: 1fr;
 }
 .gloss-explorer.is-live .gloss-panel:not([data-active]) {
   display: none;
@@ -1045,16 +1062,9 @@
   .stage-outcomes ul {
     grid-template-columns: 1fr;
   }
-  .gloss-explorer {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
   .gloss-index {
-    position: static;
-    flex-direction: row;
+    flex-wrap: nowrap;
     overflow-x: auto;
-    gap: 0;
-    padding-bottom: 0.4rem;
     scrollbar-width: thin;
   }
   .gloss-group {
@@ -1062,12 +1072,7 @@
   }
   .gloss-tab {
     flex-shrink: 0;
-    border-left: 0;
-    border-bottom: 1px solid var(--border);
     white-space: nowrap;
-  }
-  .gloss-tab[aria-selected='true'] {
-    border-bottom-color: var(--green);
   }
 }
 @media (max-width: 720px) {
@@ -1133,4 +1138,12 @@
   .model-viz {
     display: none;
   }
+}
+
+/* Without scripts, demos show their static state and hide dead controls. */
+.toy-linefit:not(.is-live) .toy-actions,
+.toy-linefit:not(.is-live) .lf-field,
+.toy-tokens:not(.is-live) .tok-out,
+.toy-tokens:not(.is-live) .tok-stats {
+  display: none;
 }

@@ -339,7 +339,7 @@ export const stages: Stage[] = [
           [{ id: 'search', label: 'Search', sub: 'your documents' }],
           [{ id: 'top', label: 'Top passages', sub: '3 most similar' }],
           [{ id: 'prompt', label: 'Prompt', sub: 'question + passages' }],
-          [{ id: 'model', label: 'Model' }],
+          [{ id: 'model', label: 'Model', sub: 'reads it all' }],
           [{ id: 'ans', label: 'Answer', sub: 'with sources' }],
         ],
         steps: [
@@ -430,7 +430,7 @@ export const glossary: Term[] = [
     term: 'Machine learning', group: 'Core', viz: 'ml',
     def: 'Programs that improve with data instead of explicit rules. They learn a mapping from inputs to outputs by example.',
     flow: {
-      columns: [[n('ex', 'Examples', 'inputs + answers')], [n('learn', 'Learn', 'find the pattern')], [n('model', 'Model')], [n('pred', 'Prediction', 'for a new input')]],
+      columns: [[n('ex', 'Examples', 'inputs + answers')], [n('learn', 'Learn', 'find the pattern')], [n('model', 'Model', 'the learned rules')], [n('pred', 'Prediction', 'for a new input')]],
       steps: [
         { focus: ['ex'], caption: 'Instead of writing rules, you collect examples with the right answers attached.' },
         { focus: ['learn', 'model'], caption: 'Training searches for the settings that reproduce those answers. The result is the model.' },
@@ -443,7 +443,7 @@ export const glossary: Term[] = [
     term: 'Neural network', group: 'Core', viz: 'nn',
     def: 'Connected layers of weighted neurons, trained to approximate a function. The building block of deep learning.',
     flow: {
-      columns: [[n('x1', 'Input'), n('x2', 'Input'), n('x3', 'Input')], [n('h1', 'Neuron', 'weighted sum'), n('h2', 'Neuron', 'weighted sum')], [n('y', 'Output')]],
+      columns: [[n('x1', 'Input', 'a number'), n('x2', 'Input', 'a number'), n('x3', 'Input', 'a number')], [n('h1', 'Neuron', 'weighted sum'), n('h2', 'Neuron', 'weighted sum')], [n('y', 'Output', 'the answer')]],
       steps: [
         { focus: ['x1', 'x2', 'x3'], caption: 'Numbers come in: pixel values, word scores, sensor readings.' },
         { focus: ['h1', 'h2'], caption: 'Each neuron multiplies its inputs by weights, adds them up and passes the result on through a simple switch.' },
@@ -455,7 +455,7 @@ export const glossary: Term[] = [
     term: 'Deep learning', group: 'Core', viz: 'dl',
     def: 'Neural networks with many layers, which learn layered features automatically from raw data.',
     flow: {
-      columns: [[n('raw', 'Raw input')], [n('a', 'Layer', 'edges')], [n('b', 'Layer', 'shapes')], [n('c', 'Layer', 'objects')], [n('lab', 'Label')]],
+      columns: [[n('raw', 'Raw input', 'pixels, sound, text')], [n('a', 'Layer', 'edges')], [n('b', 'Layer', 'shapes')], [n('c', 'Layer', 'objects')], [n('lab', 'Label', 'what it is')]],
       steps: [
         { focus: ['raw'], caption: 'Deep learning starts from raw data, with no hand-made features.' },
         { focus: ['a', 'b', 'c'], caption: 'Each layer builds on the one before: edges, then shapes, then whole objects. “Deep” just means many layers.' },
@@ -468,7 +468,7 @@ export const glossary: Term[] = [
     term: 'Foundation model', group: 'Core', viz: 'foundation',
     def: 'A large model trained on broad data that can be adapted to many tasks. GPT, Claude and Llama are examples.',
     flow: {
-      columns: [[n('data', 'Broad data', 'web, books, code')], [n('pre', 'Pre-train', 'once, at great cost')], [n('fm', 'Foundation model')], [n('chat', 'Chat'), n('code', 'Code'), n('search', 'Search')]],
+      columns: [[n('data', 'Broad data', 'web, books, code')], [n('pre', 'Pre-train', 'once, at great cost')], [n('fm', 'Foundation model', 'general purpose')], [n('chat', 'Chat', 'assistants'), n('code', 'Code', 'writing software'), n('search', 'Search', 'finding answers')]],
       steps: [
         { focus: ['data', 'pre'], caption: 'One enormous training run over a broad slice of human writing.' },
         { focus: ['fm'], caption: 'The result is general: it has not been built for any single job.' },
@@ -480,7 +480,7 @@ export const glossary: Term[] = [
     term: 'Large language model (LLM)', group: 'Core', viz: 'llm',
     def: 'A foundation model trained on text to predict the next token. At enough scale, that simple objective produces fluent, useful output.',
     flow: {
-      columns: [[n('txt', 'Text so far', '“The cat sat on the”')], [n('tok', 'Tokens')], [n('m', 'Model')], [n('next', 'Next token', '“mat” 71%')]],
+      columns: [[n('txt', 'Text so far', '“The cat sat on the”')], [n('tok', 'Tokens', 'pieces of text')], [n('m', 'Model', 'scores every option')], [n('next', 'Next token', '“mat” 71%')]],
       steps: [
         { focus: ['txt', 'tok'], caption: 'The text so far is split into tokens.' },
         { focus: ['m'], caption: 'The model scores every possible next token.' },
@@ -494,7 +494,7 @@ export const glossary: Term[] = [
     term: 'Hallucination', group: 'Core', viz: 'hallucination',
     def: 'When a model produces fluent but false output. LLMs predict likely text, not facts, which is why grounding matters.',
     flow: {
-      columns: [[n('q', 'Question')], [n('m', 'Model', 'predicts likely words')], [n('a', 'Confident answer')], [n('chk', 'Check a source')]],
+      columns: [[n('q', 'Question', 'what you ask')], [n('m', 'Model', 'predicts likely words')], [n('a', 'Confident answer', 'sounds certain')], [n('chk', 'Check a source', 'a document, the web')]],
       steps: [
         { focus: ['m'], caption: 'The model writes what is likely to come next, not what it has checked.' },
         { focus: ['a'], caption: 'Likely and true usually overlap. When they do not, the answer sounds just as sure.' },
@@ -507,7 +507,7 @@ export const glossary: Term[] = [
     term: 'Multimodal', group: 'Core', viz: 'multimodal',
     def: 'Models that handle more than one medium, such as text, images and audio, in a single system.',
     flow: {
-      columns: [[n('t', 'Text'), n('i', 'Image'), n('au', 'Audio')], [n('enc', 'Encode', 'into one shared space')], [n('m', 'Model')], [n('out', 'Answer')]],
+      columns: [[n('t', 'Text', 'a sentence'), n('i', 'Image', 'a photo'), n('au', 'Audio', 'a recording')], [n('enc', 'Encode', 'into one shared space')], [n('m', 'Model', 'one system')], [n('out', 'Answer', 'what it says')]],
       steps: [
         { focus: ['t', 'i', 'au'], caption: 'Different kinds of input arrive together: a photo and a question about it.' },
         { focus: ['enc'], caption: 'Each is turned into the same kind of numbers, so the model can relate them.' },
@@ -519,7 +519,7 @@ export const glossary: Term[] = [
     term: 'Transformer', group: 'Architecture', viz: 'transformer',
     def: 'The attention-based architecture behind modern LLMs. Self-attention lets each token weigh every other token in context.',
     flow: {
-      columns: [[n('tok', 'Tokens')], [n('att', 'Attention', 'each token looks at the rest')], [n('ff', 'Feed-forward', 'per token')], [n('rep', 'Repeat', '× dozens of layers')], [n('out', 'Next-token scores')]],
+      columns: [[n('tok', 'Tokens', 'the input')], [n('att', 'Attention', 'each token looks at the rest')], [n('ff', 'Feed-forward', 'per token')], [n('rep', 'Repeat', '× dozens of layers')], [n('out', 'Next-token scores', 'one per possible token')]],
       steps: [
         { focus: ['att'], caption: 'Attention lets every token gather meaning from the others: “it” finds out what it refers to.' },
         { focus: ['ff'], caption: 'Then each token is processed on its own, refining what it now knows.' },
@@ -545,7 +545,7 @@ export const glossary: Term[] = [
     term: 'Embedding', group: 'Architecture', viz: 'embedding',
     def: 'A list of numbers that represents a word, image or passage, placed so that similar things sit close together.',
     flow: {
-      columns: [[n('in', 'Word or passage')], [n('em', 'Embedding model')], [n('vec', 'Vector', '0.12, −0.80, 0.33 …')], [n('near', 'Nearby = similar')]],
+      columns: [[n('in', 'Word or passage', 'the input')], [n('em', 'Embedding model', 'turns it into numbers')], [n('vec', 'Vector', '0.12, −0.80, 0.33 …')], [n('near', 'Nearby = similar', 'close points')]],
       steps: [
         { focus: ['in', 'em'], caption: 'An embedding model reads the text.' },
         { focus: ['vec'], caption: 'It outputs a long list of numbers: a position in a space of meaning.' },
@@ -558,7 +558,7 @@ export const glossary: Term[] = [
     term: 'Context window', group: 'Architecture', viz: 'context',
     def: 'How much text a model can hold in view at once. Bigger windows mean more material in a single prompt.',
     flow: {
-      columns: [[n('sys', 'Instructions'), n('docs', 'Your documents'), n('chat', 'Conversation')], [n('win', 'Context window', 'fixed token budget')], [n('m', 'Model')]],
+      columns: [[n('sys', 'Instructions', 'how to behave'), n('docs', 'Your documents', 'what it should use'), n('chat', 'Conversation', 'what was said')], [n('win', 'Context window', 'fixed token budget')], [n('m', 'Model', 'sees only the window')]],
       steps: [
         { focus: ['sys', 'docs', 'chat'], caption: 'Everything the model should consider has to be sent each time.' },
         { focus: ['win'], caption: 'It all has to fit in a fixed budget of tokens. Past it, the oldest text is cut or summarised.' },
@@ -570,7 +570,7 @@ export const glossary: Term[] = [
     term: 'Training vs inference', group: 'Ops', viz: 'train',
     def: 'Training changes the model’s weights: expensive and rare. Inference runs the trained model to get output: cheap and constant.',
     flow: {
-      columns: [[n('d', 'Data')], [n('tr', 'Training', 'weights change')], [n('m', 'Trained model')], [n('inf', 'Inference', 'weights fixed')], [n('o', 'Output')]],
+      columns: [[n('d', 'Data', 'lots of examples')], [n('tr', 'Training', 'weights change')], [n('m', 'Trained model', 'frozen weights')], [n('inf', 'Inference', 'weights fixed')], [n('o', 'Output', 'the result')]],
       steps: [
         { focus: ['d', 'tr'], caption: 'Training: weeks of compute adjusting the weights. Done rarely.' },
         { focus: ['m'], caption: 'The result is frozen and shipped.' },
@@ -582,7 +582,7 @@ export const glossary: Term[] = [
     term: 'Fine-tuning', group: 'Ops', viz: 'finetune',
     def: 'Further training a base model on a smaller, targeted dataset to improve it at a task or a style.',
     flow: {
-      columns: [[n('base', 'Base model')], [n('ex', 'Your examples', 'hundreds to thousands')], [n('ft', 'Further training')], [n('tuned', 'Tuned model')]],
+      columns: [[n('base', 'Base model', 'general, untuned')], [n('ex', 'Your examples', 'hundreds to thousands')], [n('ft', 'Further training', 'a few passes')], [n('tuned', 'Tuned model', 'your behaviour by default')]],
       steps: [
         { focus: ['base'], caption: 'Start from a general model.' },
         { focus: ['ex', 'ft'], caption: 'Train it a little more on examples of exactly what you want.' },
@@ -594,7 +594,7 @@ export const glossary: Term[] = [
     term: 'RAG', group: 'Ops', viz: 'rag',
     def: 'Retrieval-augmented generation: look up relevant documents at question time and give them to the model, so its answer is grounded in your data.',
     flow: {
-      columns: [[n('q', 'Question')], [n('s', 'Search', 'your documents')], [n('p', 'Passages')], [n('m', 'Model')], [n('a', 'Grounded answer')]],
+      columns: [[n('q', 'Question', 'what you ask')], [n('s', 'Search', 'your documents')], [n('p', 'Passages', 'what came back')], [n('m', 'Model', 'reads them')], [n('a', 'Grounded answer', 'with sources')]],
       steps: [
         { focus: ['q', 's'], caption: 'Search your own documents for what is relevant to the question.' },
         { focus: ['p', 'm'], caption: 'Hand the best passages to the model with the question.' },
@@ -607,7 +607,7 @@ export const glossary: Term[] = [
     term: 'Agent', group: 'Ops', viz: 'agent',
     def: 'An LLM given tools and a goal, allowed to plan and act over several steps instead of answering in one go.',
     flow: {
-      columns: [[n('goal', 'Goal')], [n('plan', 'Plan')], [n('tool', 'Use a tool', 'search, code, API')], [n('obs', 'Observe', 'the result')], [n('done', 'Done?')]],
+      columns: [[n('goal', 'Goal', 'what you want')], [n('plan', 'Plan', 'pick the next step')], [n('tool', 'Use a tool', 'search, code, API')], [n('obs', 'Observe', 'the result')], [n('done', 'Done?', 'stop or loop')]],
       steps: [
         { focus: ['goal', 'plan'], caption: 'Given a goal, the model decides on a next step.' },
         { focus: ['tool', 'obs'], caption: 'It calls a tool and reads what came back.' },
@@ -620,7 +620,7 @@ export const glossary: Term[] = [
     term: 'Model Context Protocol (MCP)', group: 'Ops', viz: 'mcp',
     def: 'An open standard for connecting models to tools and data: a common plug, so an integration is written once and works everywhere.',
     flow: {
-      columns: [[n('app', 'AI app', 'the client')], [n('mcp', 'MCP', 'one standard protocol')], [n('f', 'Files'), n('cal', 'Calendar'), n('db', 'Database')]],
+      columns: [[n('app', 'AI app', 'the client')], [n('mcp', 'MCP', 'one standard protocol')], [n('f', 'Files', 'your folders'), n('cal', 'Calendar', 'your events'), n('db', 'Database', 'your records')]],
       steps: [
         { focus: ['app'], caption: 'An assistant wants to use your tools and data.' },
         { focus: ['mcp'], caption: 'Instead of a custom integration for each pair, both sides speak one protocol.' },

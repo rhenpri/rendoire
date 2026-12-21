@@ -10,6 +10,10 @@ const X0 = 56, X1 = 616, Y0 = 312, Y1 = 28;
 const sx = (x: number) => X0 + (x / 10) * (X1 - X0);
 const sy = (y: number) => Y0 - (y / 10) * (Y0 - Y1);
 const ticks = [0, 2, 4, 6, 8, 10];
+// Starting model, drawn on the server so the chart is complete before any script runs.
+const m0 = 0, b0 = 5;
+const fit = (x: number) => m0 * x + b0;
+const err0 = points.reduce((a, [x, y]) => a + (y - fit(x)) ** 2, 0) / points.length;
 ---
 
 <figure class="toy toy-linefit" id="toy-linefit" data-linefit={JSON.stringify(points)}>
@@ -21,8 +25,10 @@ const ticks = [0, 2, 4, 6, 8, 10];
         {ticks.map((t) => <text x={X0 - 14} y={sy(t) + 4} text-anchor="end">{t}</text>)}
         {ticks.map((t) => <text x={sx(t)} y={Y0 + 24} text-anchor="middle">{t}</text>)}
       </g>
-      <g class="lf-resid"></g>
-      <line class="lf-line" x1={X0} x2={X1} y1={Y0} y2={Y0} />
+      <g class="lf-resid">
+        {points.map(([x, y]) => <line x1={sx(x)} x2={sx(x)} y1={sy(y)} y2={sy(fit(x))} />)}
+      </g>
+      <line class="lf-line" x1={sx(0)} x2={sx(10)} y1={sy(fit(0))} y2={sy(fit(10))} />
       <g class="lf-points">
         {points.map(([x, y]) => <circle cx={sx(x)} cy={sy(y)} r="5" />)}
       </g>
@@ -39,7 +45,7 @@ const ticks = [0, 2, 4, 6, 8, 10];
       </label>
       <div class="lf-error">
         <span class="toy-k">Error</span>
-        <strong class="lf-err">0.00</strong>
+        <strong class="lf-err">{err0.toFixed(2)}</strong>
         <span class="toy-k lf-steps">0 steps</span>
       </div>
       <div class="toy-actions">

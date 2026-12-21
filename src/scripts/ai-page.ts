@@ -8,14 +8,29 @@ const $ = <T extends Element>(root: ParentNode, sel: string) => root.querySelect
 const $$ = <T extends Element>(root: ParentNode, sel: string) => [...root.querySelectorAll(sel)] as T[];
 const SVG = 'http://www.w3.org/2000/svg';
 
+// Set a demo up only when it comes near the viewport, so the page's first
+// paint does no work for diagrams far below. Each runs once.
+const lazy = (el: Element, init: () => void) => {
+  if (!('IntersectionObserver' in window)) return init();
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      init();
+    },
+    { rootMargin: '400px 0px' },
+  );
+  io.observe(el);
+};
+
 /* ------------------------------------------------------------------ */
 /*  Stepped flow diagrams                                              */
 /* ------------------------------------------------------------------ */
 type Step = { focus: string[]; caption: string };
 
-for (const fig of $$<HTMLElement>(document, '[data-flow]')) {
+const initFlow = (fig: HTMLElement) => {
   const steps = JSON.parse(fig.dataset.flow || '[]') as Step[];
-  if (!steps.length) continue;
+  if (!steps.length) return;
   const nodes = $$<HTMLButtonElement>(fig, '.flow-node');
   const cols = $$<HTMLElement>(fig, '.flow-col');
   const dots = $$<HTMLButtonElement>(fig, '.flow-dot');
@@ -38,7 +53,10 @@ for (const fig of $$<HTMLElement>(document, '[data-flow]')) {
       const lit = $$<HTMLElement>(c, '.flow-node').some((n) => !n.classList.contains('is-future'));
       c.classList.toggle('is-lit', lit);
     }
-    dots.forEach((d, j) => d.setAttribute('aria-pressed', String(j === at)));
+    dots.forEach((d, j) => {
+      d.setAttribute('aria-pressed', String(j === at));
+      d.classList.toggle('is-visited', j < at);
+    });
     caption.innerHTML = '';
     const num = document.createElement('span');
     num.className = 'flow-caption-n';
@@ -64,13 +82,14 @@ for (const fig of $$<HTMLElement>(document, '[data-flow]')) {
     e.preventDefault();
   });
   show(0);
-}
+};
+for (const fig of $$<HTMLElement>(document, '[data-flow]')) lazy(fig, () => initFlow(fig));
 
 /* ------------------------------------------------------------------ */
 /*  01: fit a line                                                     */
 /* ------------------------------------------------------------------ */
 const lf = document.querySelector<HTMLElement>('[data-linefit]');
-if (lf) {
+if (lf) lazy(lf, () => {
   const pts = JSON.parse(lf.dataset.linefit!) as [number, number][];
   const X0 = 56, X1 = 616, Y0 = 312, Y1 = 28;
   const sx = (x: number) => X0 + (x / 10) * (X1 - X0);
@@ -90,11 +109,8 @@ if (lf) {
   let m = 0, b = 5, steps = 0, timer = 0;
 
   const loss = () => pts.reduce((a, [x, y]) => a + (y - (m * x + b)) ** 2, 0) / n;
-  const lines = pts.map(() => {
-    const l = document.createElementNS(SVG, 'line');
-    resid.append(l);
-    return l;
-  });
+  // Reuse the server-drawn error ticks.
+  const lines = $$<SVGLineElement>(resid, 'line');
   const draw = () => {
     // Clip the line to the plot box.
     const ya = m * 0 + b, yb = m * 10 + b;
@@ -182,14 +198,15 @@ if (lf) {
     draw();
     caption.textContent = 'Reset. Drag the sliders, or let gradient descent take a step.';
   });
+  lf.classList.add('is-live');
   draw();
-}
+});
 
 /* ------------------------------------------------------------------ */
 /*  03: attention                                                      */
 /* ------------------------------------------------------------------ */
 const att = document.querySelector<HTMLElement>('[data-attention]');
-if (att) {
+if (att) lazy(att, () => {
   const words = JSON.parse(att.dataset.attention!) as string[];
   const buttons = $$<HTMLButtonElement>(att, '.att-word');
   const ends = $$<HTMLButtonElement>(att, '.att-end');
@@ -253,13 +270,13 @@ if (att) {
   );
   att.classList.add('is-live');
   render();
-}
+});
 
 /* ------------------------------------------------------------------ */
 /*  04: tokens                                                         */
 /* ------------------------------------------------------------------ */
 const tok = document.getElementById('toy-tokens');
-if (tok) {
+if (tok) lazy(tok, () => {
   const input = $<HTMLTextAreaElement>(tok, '.tok-input');
   const out = $<HTMLElement>(tok, '.tok-out');
   const nEl = $<HTMLElement>(tok, '.tok-n');
@@ -326,14 +343,15 @@ if (tok) {
     rEl.textContent = pieces.length ? (text.length / pieces.length).toFixed(1) : '0';
   };
   input.addEventListener('input', render);
+  tok.classList.add('is-live');
   render();
-}
+});
 
 /* ------------------------------------------------------------------ */
 /*  04: embedding map                                                  */
 /* ------------------------------------------------------------------ */
 const emb = document.querySelector<HTMLElement>('[data-embed]');
-if (emb) {
+if (emb) lazy(emb, () => {
   const words = JSON.parse(emb.dataset.embed!) as { w: string; x: number; y: number; g: string }[];
   const pts = $$<SVGGElement>(emb, '.emb-pt');
   const links = $<SVGGElement>(emb, '.emb-links');
@@ -378,7 +396,7 @@ if (emb) {
     });
   });
   emb.classList.add('is-live');
-}
+});
 
 /* ------------------------------------------------------------------ */
 /*  Sticky stage index                                                 */
