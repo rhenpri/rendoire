@@ -5,7 +5,6 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import PostCard from '../components/blog/PostCard.astro';
 import Subscribe from '../components/Subscribe.astro';
-import MiniViz from '../components/MiniViz.astro';
 import { getPosts } from '../lib/blog';
 import { site, person, author } from '../config';
 import { subscriptions, owning, defaultHorizon, currencies, defaultCurrency } from '../data/savings';
@@ -82,10 +81,12 @@ const jsonLd = {
       <section class="container home-featured" aria-label="Latest essay">
         <a href={`/blog/${featured.slug}/`} class="featured-card">
           <div class="featured-body">
-            <span class="featured-kicker"><span class="slash" aria-hidden="true">//</span> Latest essay</span>
-            {/* The cover carries the title; keep it for screen readers and when there is no cover. */}
-            <h2 class:list={['featured-title', { 'visually-hidden': featured.cover }]}>{featured.title}</h2>
-            {featured.description && <p class="featured-desc">{featured.description}</p>}
+            <div class="featured-top">
+              <span class="featured-kicker"><span class="slash" aria-hidden="true">//</span> Latest essay</span>
+              {/* The cover carries the title; keep it for screen readers and when there is no cover. */}
+              <h2 class:list={['featured-title', { 'visually-hidden': featured.cover }]}>{featured.title}</h2>
+              {featured.description && <p class="featured-desc">{featured.description}</p>}
+            </div>
             <div class="featured-foot">
               <span class="post-meta">
                 <time datetime={featured.pubDate.toISOString()}>{featured.dateLabel}</time>
@@ -116,7 +117,6 @@ const jsonLd = {
           <a href={p.href} class="pillar-card">
             <span class="pillar-top" aria-hidden="true">
               <span class="pillar-index">{p.index}</span>
-              <MiniViz variant={p.viz} class="pillar-viz" />
             </span>
             <h2 class="pillar-title">{p.title}</h2>
             <p class="pillar-desc">{p.desc}</p>
@@ -134,9 +134,9 @@ const jsonLd = {
           <span>kept over {defaultHorizon} years</span>
         </span>
         <span class="savings-detail">
-          {money(renting)} in subscriptions against {money(owned)} to own and run the same things, at the example prices. Yours will differ.
+          <span>{money(renting)} renting against {money(owned)} owning, at the example prices.</span>
+          <span class="savings-cta" aria-hidden="true">Work out yours <span class="arrow">→</span></span>
         </span>
-        <span class="savings-cta" aria-hidden="true">Work out yours <span class="arrow">→</span></span>
       </a>
     </section>
 
@@ -153,7 +153,7 @@ const jsonLd = {
       </div>
     </section>
 
-    <section class="container">
+    <section class="container home-subscribe">
       <Subscribe />
     </section>
   </main>

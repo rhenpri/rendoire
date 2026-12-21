@@ -404,9 +404,9 @@ svg:is(.pillar-viz, .term-viz, .cat-viz) {
   background: var(--surface);
 }
 .featured-body {
-  padding: 2.5rem;
+  padding: 2.25rem 2.5rem;
   justify-content: space-between;
-  gap: 2.5rem;
+  gap: 1.5rem;
   order: 2;
   border-left: var(--hair);
 }
@@ -422,6 +422,10 @@ svg:is(.pillar-viz, .term-viz, .cat-viz) {
 }
 .featured-card:hover .featured-media img {
   transform: none;
+}
+.featured-top {
+  display: grid;
+  gap: 1.1rem;
 }
 .featured-kicker {
   color: var(--mid);
@@ -468,9 +472,9 @@ svg:is(.pillar-viz, .term-viz, .cat-viz) {
 }
 .savings-row {
   display: grid;
-  grid-template-columns: 12rem auto minmax(0, 1fr) auto;
+  grid-template-columns: 12rem auto minmax(0, 1fr);
   align-items: baseline;
-  gap: 2rem;
+  gap: 2.5rem;
   padding: 1.4rem 0;
   border-top: var(--hair);
   border-bottom: var(--hair);
@@ -521,6 +525,10 @@ svg:is(.pillar-viz, .term-viz, .cat-viz) {
   color: var(--muted);
 }
 .savings-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2rem;
   font-size: 0.88rem;
   line-height: 1.55;
   color: var(--mid);
@@ -532,15 +540,23 @@ svg:is(.pillar-viz, .term-viz, .cat-viz) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 19rem;
   gap: 4rem;
-  align-items: stretch;
+  align-items: start;
+}
+.about-main {
+  max-width: 46rem;
+}
+/* The monogram rides alongside the intro and timeline. */
+.about-aside {
+  position: sticky;
+  top: 96px;
 }
 .about-mark {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 22rem;
-  padding: 1.25rem 1.4rem;
+  min-height: 26rem;
+  padding: 1.4rem 1.5rem;
   border: var(--hair);
   border-radius: var(--radius);
   background: var(--surface);
@@ -548,13 +564,13 @@ svg:is(.pillar-viz, .term-viz, .cat-viz) {
 }
 .about-mark-glyph {
   position: absolute;
-  top: -0.2em;
-  right: -0.06em;
+  right: -0.07em;
+  bottom: -0.25em;
   font-family: var(--fd);
   font-optical-sizing: auto;
   font-variation-settings: 'SOFT' 50, 'WONK' 0;
   font-weight: 600;
-  font-size: 24rem;
+  font-size: 25rem;
   line-height: 1;
   letter-spacing: -0.02em;
   color: #1a1a1a;
@@ -564,8 +580,6 @@ svg:is(.pillar-viz, .term-viz, .cat-viz) {
   position: relative;
   display: grid;
   gap: 0.35rem;
-  padding-top: 0.9rem;
-  border-top: var(--hair);
 }
 .about-mark-name {
   font-family: var(--fd);
@@ -645,7 +659,6 @@ svg:is(.pillar-viz, .term-viz, .cat-viz) {
 /* ---- About: find me, one ruled list. ------------------------------ */
 .find-list {
   list-style: none;
-  max-width: 46rem;
   border-top: var(--hair);
 }
 .find-list a {
@@ -697,15 +710,18 @@ svg:is(.pillar-viz, .term-viz, .cat-viz) {
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
+  .about-aside {
+    position: static;
+  }
   .about-mark {
-    min-height: 13rem;
+    min-height: 14rem;
     max-width: 26rem;
   }
   .about-mark-glyph {
     font-size: 15rem;
   }
   .savings-row {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr);
     row-gap: 0.6rem;
   }
   .savings-label {
@@ -737,9 +753,9 @@ svg:is(.pillar-viz, .term-viz, .cat-viz) {
   .savings-figure {
     grid-row: 2;
   }
-  .savings-cta {
-    grid-row: 2;
-    grid-column: 2;
+  .savings-detail {
+    flex-direction: column;
+    gap: 0.6rem;
   }
   .built-grid {
     grid-template-columns: 1fr;
@@ -783,4 +799,15 @@ svg:is(.pillar-viz, .term-viz, .cat-viz) {
 }
 .article-body ol > li::marker {
   font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* Section rhythm: 96px between the last section and what follows. */
+.home-subscribe .newsletter {
+  margin-top: 0;
+}
+main > .section:has(+ .home-subscribe) {
+  padding-bottom: 6rem;
+}
+.site-footer {
+  margin-top: 6rem;
 }

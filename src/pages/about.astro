@@ -79,6 +79,7 @@ const social = [
 
   <main id="main" class="container section" style="padding-top: 4rem;">
     <div class="about-intro">
+    <div class="about-main">
     <div class="about-intro-text">
     <div class="section-label">About</div>
     <h1 class="section-title">Nice to <em>meet you</em></h1>
@@ -93,14 +94,6 @@ const social = [
       I've <a href="/blog/think-different-the-dyslexic-advantage-in-systems-thinking/">written about that</a>.
       The essays are my own views, not my employer's.
     </p>
-    </div>
-    <figure class="about-mark" aria-hidden="true">
-      <span class="about-mark-glyph">R</span>
-      <figcaption class="about-mark-cap">
-        <span class="about-mark-name">{author.name}</span>
-        <span class="about-mark-role">{author.role} · {author.location}</span>
-      </figcaption>
-    </figure>
     </div>
 
     <section style="margin-top: 4rem;" aria-labelledby="route">
@@ -120,6 +113,17 @@ const social = [
         })}
       </ol>
     </section>
+    </div>
+    <aside class="about-aside">
+      <figure class="about-mark" aria-hidden="true">
+        <span class="about-mark-glyph">R</span>
+        <figcaption class="about-mark-cap">
+          <span class="about-mark-name">{author.name}</span>
+          <span class="about-mark-role">{author.role} · {author.location}</span>
+        </figcaption>
+      </figure>
+    </aside>
+    </div>
 
     <section style="margin-top: 4rem;">
       <div class="section-label">What I write about</div>
@@ -161,7 +165,7 @@ const social = [
 
     <section style="margin-top: 4rem;">
       <div class="section-label">Talks</div>
-      <p class="lead" style="max-width:44rem;">
+      <p class="lead" style="max-width:46rem;">
         I give STEM workshops and careers talks in local schools and colleges, about technology
         and about getting into it without A-levels. If you run a school, college or community
         group and want a talk, <a href={site.linkedin} target="_blank" rel="noopener">message me on LinkedIn</a>.
@@ -188,7 +192,7 @@ const social = [
 
     <section style="margin-top: 4rem;">
       <div class="section-label">Support the writing</div>
-      <p style="color:var(--muted); max-width:36rem; line-height:1.75; margin-bottom:1.25rem;">
+      <p style="color:var(--muted); max-width:46rem; line-height:1.75; margin-bottom:1.25rem;">
         Everything here is free to read. If something helped, you can buy me a pint.
       </p>
       <PintButton />
