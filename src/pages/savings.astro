@@ -127,10 +127,10 @@ import { site } from '../config';
 
 <style is:global>
   .sv {
-    /* Bar colours: steps of the site's lavender and green that pass the
-       lightness, contrast and colour-blind separation checks on --bg. */
-    --sv-subs: #9480ea;
-    --sv-own: #2aa871;
+    /* Bar colours: renting in grey, owning in the one green. Lavender is
+       for italic type only. Grey and green separate for colour-blind readers. */
+    --sv-subs: var(--mid);
+    --sv-own: var(--green);
     max-width: 58rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);

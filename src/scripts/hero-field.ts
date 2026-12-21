@@ -1,7 +1,6 @@
-// Hero graphic: a sheet of dots moves like loose fabric, pulls flat into an
-// ordered grid, holds, and lets go again. Canvas 2D, no dependencies. It stops
-// when off screen and draws one still frame for visitors who ask for reduced
-// motion.
+// Hero graphic: a sheet of dots moves like loose fabric, then pulls flat into
+// an ordered grid and stays set. Canvas 2D, no dependencies. It pauses when
+// off screen and draws one still frame for visitors who ask for reduced motion.
 
 const canvas = document.getElementById('hero-field') as HTMLCanvasElement | null;
 const ctx = canvas?.getContext('2d');
@@ -109,20 +108,39 @@ if (canvas && ctx) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
   let raf = 0;
+  // One performance, then it holds: the sheet drifts, gathers into the grid
+  // and stays set. Things that land do not move again.
+  const SETTLE = DRIFT + GATHER + 0.05;
   const still = DRIFT + GATHER + 1; // a frame with the grid set
+  let elapsed = 0; // seconds of animation played so far
+  let last = 0;
+  const settled = () => elapsed >= SETTLE;
   const frame = (ms: number) => {
-    draw(ms / 1000);
-    raf = visible && !reduceMotion.matches ? requestAnimationFrame(frame) : 0;
+    if (last) elapsed += Math.min(0.1, (ms - last) / 1000);
+    last = ms;
+    draw(Math.min(elapsed, SETTLE));
+    raf = visible && !reduceMotion.matches && !settled() ? requestAnimationFrame(frame) : 0;
+    if (!raf) last = 0;
   };
   const start = () => {
     cancelAnimationFrame(raf);
+    raf = 0;
+    last = 0;
     if (reduceMotion.matches) draw(still);
+    else if (settled()) draw(SETTLE);
     else if (visible) raf = requestAnimationFrame(frame);
+  };
+  // Once settled, the pointer still nudges dots aside: redraw on demand only.
+  let pending = 0;
+  const nudge = () => {
+    if (!settled() && !reduceMotion.matches) return;
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(() => draw(reduceMotion.matches ? still : SETTLE));
   };
 
   new ResizeObserver(() => {
     resize();
-    if (reduceMotion.matches || !visible) draw(reduceMotion.matches ? still : 0);
+    draw(reduceMotion.matches ? still : Math.min(elapsed, SETTLE));
   }).observe(canvas);
   new IntersectionObserver((entries) => {
     visible = entries[0].isIntersecting;
@@ -134,8 +152,10 @@ if (canvas && ctx) {
     const box = canvas.getBoundingClientRect();
     pointer.x = e.clientX - box.left;
     pointer.y = e.clientY - box.top;
+    nudge();
   });
   canvas.addEventListener('pointerleave', () => {
     pointer.x = pointer.y = -999;
+    nudge();
   });
 }
