@@ -1125,3 +1125,31 @@ html {
     padding: 1.25rem;
   }
 }
+
+/* A post card stretched to finish its row (see grid-fill.ts) lays out
+   side by side, so its cover never balloons. */
+.post-card.is-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: 1.75rem;
+  align-content: start;
+}
+.post-card.is-wide > * {
+  grid-column: 2;
+}
+.post-card.is-wide > .post-card-media {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  align-self: start;
+  margin: -1.75rem 0 0 -1.75rem;
+  border-bottom: 0;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+.post-card.is-wide > .post-meta {
+  margin-top: 0.25rem;
+}
+.post-card.is-wide > .post-card-foot {
+  align-self: end;
+}
