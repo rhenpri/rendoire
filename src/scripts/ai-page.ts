@@ -264,7 +264,7 @@ if (att) lazy(att, () => {
   ends.forEach((btn) =>
     btn.addEventListener('click', () => {
       end = btn.dataset.end as 'tired' | 'wide';
-      ends.forEach((e) => e.setAttribute('aria-checked', String(e === btn)));
+      ends.forEach((e) => e.setAttribute('aria-pressed', String(e === btn)));
       render();
     }),
   );
@@ -389,10 +389,24 @@ if (emb) lazy(emb, () => {
     );
     caption.textContent = `Nearest to “${me.w}”: ${near.map(({ j }) => `“${words[j].w}”`).join(', ')}.${notes[me.w] ?? ''}`;
   };
+  // One tab stop for the whole map: arrow keys move between words (roving
+  // tabindex) and pick each one as they go; Enter or Space picks too.
+  const focusPt = (i: number) => {
+    pts.forEach((p, j) => p.setAttribute('tabindex', j === i ? '0' : '-1'));
+    pts[i].focus();
+    pick(i);
+  };
   pts.forEach((p, i) => {
-    p.addEventListener('click', () => pick(i));
+    p.addEventListener('click', () => { pts.forEach((q, j) => q.setAttribute('tabindex', j === i ? '0' : '-1')); pick(i); });
     p.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); }
+      const k = e.key;
+      if (k === 'Enter' || k === ' ') pick(i);
+      else if (k === 'ArrowRight' || k === 'ArrowDown') focusPt((i + 1) % pts.length);
+      else if (k === 'ArrowLeft' || k === 'ArrowUp') focusPt((i - 1 + pts.length) % pts.length);
+      else if (k === 'Home') focusPt(0);
+      else if (k === 'End') focusPt(pts.length - 1);
+      else return;
+      e.preventDefault();
     });
   });
   emb.classList.add('is-live');

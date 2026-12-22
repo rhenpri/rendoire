@@ -6,10 +6,10 @@ const sentence = ['The', 'animal', 'didn’t', 'cross', 'the', 'street', 'becaus
 
 <figure class="toy toy-attention" id="toy-attention" data-attention={JSON.stringify(sentence)}>
   <figcaption class="flow-title">What does “it” refer to?</figcaption>
-  <div class="att-switch" role="radiogroup" aria-label="Last word of the sentence">
+  <div class="att-switch" role="group" aria-label="Last word of the sentence">
     <span class="toy-k">Ending</span>
-    <button type="button" class="att-end" role="radio" aria-checked="true" data-end="tired">tired</button>
-    <button type="button" class="att-end" role="radio" aria-checked="false" data-end="wide">wide</button>
+    <button type="button" class="att-end" aria-pressed="true" data-end="tired">tired</button>
+    <button type="button" class="att-end" aria-pressed="false" data-end="wide">wide</button>
   </div>
   <div class="att-words" role="group" aria-label="Pick a word to see what it attends to">
     {sentence.map((w, i) => (

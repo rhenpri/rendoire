@@ -94,7 +94,7 @@ const csp = `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inl
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
     <!-- Scroll-reveal content starts hidden; without scripts, show it. -->
-    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+    <noscript><style>html .reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 
     {goatcounterOrigin && !noindex && (
       <script is:inline async src="/js/count.js" data-goatcounter={`${goatcounterOrigin}/count`}></script>

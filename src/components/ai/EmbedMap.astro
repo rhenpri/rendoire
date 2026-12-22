@@ -27,10 +27,10 @@ const Y = (y: number) => 16 + y * 3.4;
 <figure class="toy toy-embed" id="toy-embed" data-embed={JSON.stringify(words)}>
   <figcaption class="flow-title">A map of meanings</figcaption>
   <div class="toy-body">
-    <svg class="emb-plot" viewBox="0 0 640 360" role="group" aria-label="Words placed by meaning; similar words sit close together">
+    <svg class="emb-plot" viewBox="0 0 640 360" role="group" aria-label="Words placed by meaning; similar words sit close together. Use the arrow keys to move between words.">
       <g class="emb-links"></g>
       {words.map((d, i) => (
-        <g class="emb-pt" data-i={i} transform={`translate(${X(d.x)} ${Y(d.y)})`} tabindex="0" role="button" aria-label={d.w} aria-pressed="false">
+        <g class="emb-pt" data-i={i} transform={`translate(${X(d.x)} ${Y(d.y)})`} tabindex={i === 0 ? 0 : -1} role="button" aria-label={d.w} aria-pressed="false">
           <circle r="5" />
           {d.x > 70 ? <text x="-10" y="5" text-anchor="end">{d.w}</text> : <text x="10" y="5">{d.w}</text>}
         </g>
