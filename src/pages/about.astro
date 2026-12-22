@@ -96,7 +96,18 @@ const social = [
     </p>
     </div>
 
-    <section style="margin-top: 4rem;" aria-labelledby="route">
+    </div>
+    <aside class="about-aside">
+      <figure class="about-mark" aria-hidden="true">
+        <span class="about-mark-glyph">R</span>
+        <figcaption class="about-mark-cap">
+          <span class="about-mark-name">{author.name}</span>
+          <span class="about-mark-role">{author.role} · {author.location}</span>
+        </figcaption>
+      </figure>
+    </aside>
+    </div>
+    <section class="about-route" style="margin-top: 4rem;" aria-labelledby="route">
       <div class="section-label" id="route">How I got here</div>
       <ol class="route">
         {route.map((r, i) => {
@@ -113,17 +124,6 @@ const social = [
         })}
       </ol>
     </section>
-    </div>
-    <aside class="about-aside">
-      <figure class="about-mark" aria-hidden="true">
-        <span class="about-mark-glyph">R</span>
-        <figcaption class="about-mark-cap">
-          <span class="about-mark-name">{author.name}</span>
-          <span class="about-mark-role">{author.role} · {author.location}</span>
-        </figcaption>
-      </figure>
-    </aside>
-    </div>
 
     <section style="margin-top: 4rem;">
       <div class="section-label">What I write about</div>

@@ -12,12 +12,13 @@ if (canvas && ctx) {
   const SET = [62, 207, 142]; // --green: only once the grid is set
 
   // Timeline, in seconds.
-  const DRIFT = 4;
-  const GATHER = 2.4;
+  // A short scene: under the spec's ~1.7s cap for a camera move.
+  const DRIFT = 0.6;
+  const GATHER = 1.05;
   const HOLD = 3.8;
   const RELEASE = 2.4;
   const CYCLE = DRIFT + GATHER + HOLD + RELEASE;
-  const TRAVEL = 1.3; // how long one dot takes to settle
+  const TRAVEL = 0.75; // how long one dot takes to settle
   const SPREAD = GATHER - TRAVEL; // stagger across the field
 
   // Small seeded generator so the dim dots are the same on every visit.

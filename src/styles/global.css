@@ -116,7 +116,7 @@ a {
   font-size: 0.75rem;
   font-weight: 500;
   border-radius: 4px;
-  transition: top 0.2s;
+  transition: top var(--t-fast) var(--ease-std);
 }
 .skip-link:focus {
   top: 16px;
@@ -175,7 +175,7 @@ a {
 .reveal {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
+  transition: opacity var(--t-slow) var(--ease-std), transform var(--t-slow) var(--ease-std);
 }
 .reveal.visible {
   opacity: 1;
@@ -259,7 +259,7 @@ a {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
-  transition: color 0.15s;
+  transition: color var(--t-fast) var(--ease-std);
 }
 .nav-links a:hover,
 .nav-links a[aria-current='page'] {
@@ -337,7 +337,7 @@ a {
   letter-spacing: 0.04em;
   color: var(--muted);
   padding: 0.4rem 0;
-  transition: color 0.15s;
+  transition: color var(--t-fast) var(--ease-std);
 }
 .section-more:hover {
   color: var(--green);
@@ -359,7 +359,7 @@ a {
 .prose-link {
   color: var(--green);
   border-bottom: 1px solid rgba(62, 207, 142, 0.3);
-  transition: border-color 0.15s, color 0.15s;
+  transition: border-color var(--t-fast) var(--ease-std), color var(--t-fast) var(--ease-std);
 }
 .lead a:hover,
 .prose-link:hover {
@@ -430,7 +430,7 @@ a {
   flex-direction: column;
   gap: 0.7rem;
   min-height: 190px;
-  transition: background 0.2s;
+  transition: background var(--t-fast) var(--ease-std);
 }
 .pillar-card:hover {
   background: var(--surface);
@@ -458,7 +458,7 @@ a {
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   color: var(--mid);
-  transition: color 0.15s;
+  transition: color var(--t-fast) var(--ease-std);
 }
 .pillar-card:hover .pillar-link {
   color: var(--green);
@@ -517,7 +517,7 @@ a {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.75rem;
-  transition: border-color 0.18s, transform 0.18s, background 0.18s;
+  transition: border-color var(--t-fast) var(--ease-std), transform var(--t-fast) var(--ease-std), background var(--t-fast) var(--ease-std);
 }
 a.card:hover {
   border-color: var(--border-strong);
@@ -551,7 +551,7 @@ a.card:hover {
   object-fit: cover;
   display: block;
   opacity: 0.92;
-  transition: transform 0.5s ease, opacity 0.3s;
+  transition: transform var(--t-slow) var(--ease-std), opacity var(--t-med) var(--ease-std);
 }
 .post-card:hover .post-card-media img {
   transform: scale(1.04);
@@ -619,7 +619,7 @@ a.card:hover {
 a.tag {
   display: inline-block;
   padding: 0.35rem 0.7rem;
-  transition: color 0.15s, border-color 0.15s;
+  transition: color var(--t-fast) var(--ease-std), border-color var(--t-fast) var(--ease-std);
 }
 a.tag:hover {
   color: var(--text);
@@ -633,7 +633,7 @@ a.tag:hover {
   font-size: 0.72rem;
   letter-spacing: 0.05em;
   color: var(--mid);
-  transition: color 0.15s;
+  transition: color var(--t-fast) var(--ease-std);
 }
 .post-card:hover .post-arrow {
   color: var(--green);
@@ -647,7 +647,7 @@ a.tag:hover {
   border-radius: var(--radius);
   overflow: hidden;
   margin-bottom: 3.5rem;
-  transition: border-color 0.2s;
+  transition: border-color var(--t-fast) var(--ease-std);
 }
 .featured-card:hover {
   border-color: var(--border-strong);
@@ -695,7 +695,7 @@ a.tag:hover {
   object-fit: cover;
   /* Title covers read from the left; keep the start of the title in frame. */
   object-position: left center;
-  transition: transform 0.6s ease;
+  transition: transform var(--t-slow) var(--ease-std);
 }
 .featured-card:hover .featured-media img {
   transform: scale(1.03);
@@ -758,7 +758,7 @@ a.tag:hover {
   border: none;
   padding: 0.3rem 0;
   cursor: pointer;
-  transition: color 0.15s;
+  transition: color var(--t-fast) var(--ease-std);
 }
 .dir-nav-btn:hover {
   color: var(--text);
@@ -831,7 +831,7 @@ a.tag:hover {
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   color: var(--mid);
-  transition: color 0.15s;
+  transition: color var(--t-fast) var(--ease-std);
 }
 .dir-card:hover .dir-link {
   color: var(--green);
@@ -917,7 +917,7 @@ a.tag:hover {
   padding: 0.7rem 1.4rem;
   border-radius: 4px;
   font-weight: 500;
-  transition: filter 0.15s, transform 0.15s;
+  transition: filter var(--t-fast) var(--ease-std), transform var(--t-fast) var(--ease-std);
 }
 .newsletter-cta:hover {
   filter: brightness(1.08);
@@ -961,7 +961,7 @@ a.tag:hover {
   text-decoration: underline;
   text-decoration-color: var(--border-strong);
   text-underline-offset: 4px;
-  transition: color 0.15s;
+  transition: color var(--t-fast) var(--ease-std);
 }
 .newsletter-alt:hover {
   color: var(--green);
@@ -982,7 +982,7 @@ a.tag:hover {
   font-size: 0.72rem;
   color: var(--mid);
   margin-bottom: 2.5rem;
-  transition: color 0.15s;
+  transition: color var(--t-fast) var(--ease-std);
 }
 .article-back:hover {
   color: var(--green);
@@ -1197,7 +1197,7 @@ a.tag:hover {
 .article-body a {
   color: var(--green);
   border-bottom: 1px solid rgba(62, 207, 142, 0.3);
-  transition: border-color 0.15s, color 0.15s;
+  transition: border-color var(--t-fast) var(--ease-std), color var(--t-fast) var(--ease-std);
 }
 .article-body a:hover {
   border-bottom-color: var(--green);
@@ -1346,7 +1346,7 @@ a.tag:hover {
 .not-found-latest a {
   font-family: var(--fd);
   font-size: 1.15rem;
-  transition: color 0.15s;
+  transition: color var(--t-fast) var(--ease-std);
 }
 .not-found-latest a:hover {
   color: var(--green);
@@ -1414,7 +1414,7 @@ a.tag:hover {
 .footer-col a {
   font-size: 0.88rem;
   color: var(--muted);
-  transition: color 0.15s;
+  transition: color var(--t-fast) var(--ease-std);
 }
 .footer-col a:hover {
   color: var(--text);
@@ -1475,7 +1475,7 @@ a.tag:hover {
   border-radius: 3px;
   padding: 0.5rem 0.85rem;
   cursor: pointer;
-  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  transition: border-color var(--t-fast) var(--ease-std), color var(--t-fast) var(--ease-std), background var(--t-fast) var(--ease-std);
 }
 .filter-chip:hover {
   border-color: var(--border-strong);
@@ -1617,10 +1617,10 @@ a.tag:hover {
   animation: vz-dash 2.4s linear infinite;
 }
 .vz-pulse {
-  animation: vz-pulse 2.6s ease-in-out infinite;
+  animation: vz-pulse 2.6s var(--var(--ease-std)-std) infinite;
 }
 .vz-pulse-alt {
-  animation: vz-pulse 2.6s ease-in-out infinite;
+  animation: vz-pulse 2.6s var(--var(--ease-std)-std) infinite;
   animation-delay: 1.3s;
 }
 @keyframes vz-dash {
@@ -1682,7 +1682,7 @@ a.tag:hover {
   background: var(--surface2);
   color: var(--text);
   text-decoration: none;
-  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+  transition: border-color var(--t-fast) var(--ease-std), transform var(--t-fast) var(--ease-std), background var(--t-fast) var(--ease-std);
 }
 .pint-btn:hover,
 .pint-btn:focus-visible {
@@ -1700,13 +1700,13 @@ a.tag:hover {
 }
 .pint-head {
   transform-origin: 50% 0;
-  transition: transform 0.35s ease;
+  transition: transform var(--t-slow) var(--ease-std);
 }
 .pint-btn:hover .pint-head {
   transform: translateY(-1.5px) scaleY(1.08);
 }
 .pint-bubbles circle {
-  animation: pint-rise 3.2s ease-in infinite;
+  animation: pint-rise 3.2s var(--var(--ease-std)-in) infinite;
   opacity: 0;
 }
 .pint-bubbles circle:nth-child(2) { animation-delay: 0.8s; }

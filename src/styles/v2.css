@@ -780,20 +780,36 @@ svg:is(.pillar-viz, .term-viz, .cat-viz) {
   font-size: 0.9rem;
 }
 
-/* Hairline grids: each cell draws its own 1px edge, so an empty slot at
-   the end of an odd row stays background, not a grey block. */
+/* Hairline grids: each cell draws its own 1px edge with an outline, and the
+   grid has no outer frame or fill. A short last row (or a filtered grid)
+   leaves page, not an empty bordered cell. */
 .post-grid,
-.keep-reading-grid {
-  background: var(--bg);
+.keep-reading-grid,
+.dir-grid {
+  gap: 1px;
+  padding: 1px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
 }
 .post-grid > .card,
-.keep-reading-grid > .card {
+.keep-reading-grid > .card,
+.dir-grid > .card {
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
   outline: 1px solid var(--border);
 }
 .post-grid > .card:focus-visible,
-.keep-reading-grid > .card:focus-visible {
+.keep-reading-grid > .card:focus-visible,
+.dir-grid > .card:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: -2px;
+  z-index: 1;
+}
+.post-card-media {
+  margin: -1.75rem -1.75rem 1.25rem;
 }
 
 /* Numbered lists in essays: the reset strips markers; bring them back
@@ -869,4 +885,222 @@ main > .section:has(+ .home-subscribe) {
 .footer-col h4 {
   font-weight: 500;
   letter-spacing: var(--eyebrow-track);
+}
+
+/* ================================================================== */
+/*  Audit round: type axes, one green per panel, contrast, numerals    */
+/* ================================================================== */
+/* C1: every Fraunces surface inherits the display axes; italics get the
+   soft, wonky cut. Geist and Plex ignore axes they do not have. */
+body {
+  font-variation-settings: var(--display-axes);
+}
+em,
+i {
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+}
+
+/* C4: tabular, slashed-zero figures where numbers line up. */
+.chip-count,
+.savings-figure,
+.fine-print time,
+.ai-stats,
+.stage-num,
+.dir-nav-btn,
+.dir-section-title .idx,
+.route-when {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* C5: no faded small text. */
+.chip-count {
+  opacity: 1;
+  color: var(--mid);
+}
+
+/* A4: green is the one focal point. Indices, kickers and metadata go grey. */
+.pillar-index,
+.series-kicker,
+.dir-section-title .idx {
+  color: var(--mid);
+}
+.featured-read {
+  color: var(--text);
+}
+.route-when {
+  color: var(--mid);
+}
+.route-now .route-when {
+  color: var(--green);
+}
+/* MiniViz glyphs are grey everywhere: the glyph is never the focal point. */
+svg:is(.pillar-viz, .term-viz, .cat-viz) {
+  --green: #8f8f8f;
+  --purple: #8f8f8f;
+}
+
+/* ---- Self-hosting: the v2 treatment -------------------------------- */
+.dir-layout {
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 3rem;
+}
+.dir-sidebar {
+  top: 96px;
+  gap: 0.1rem;
+  padding-left: 0;
+  border-left: 0;
+}
+.dir-search {
+  font-size: 0.78rem;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  margin-bottom: 1.2rem;
+  transition: border-color var(--t-fast) var(--ease-std);
+}
+.dir-search:focus {
+  outline: none;
+  border-color: var(--green);
+}
+.dir-nav-btn {
+  padding: 0.35rem 0 0.35rem 0.8rem;
+  border-left: 1px solid var(--border);
+  font-size: 0.7rem;
+  transition: color var(--t-fast) var(--ease-std), border-color var(--t-fast) var(--ease-std);
+}
+.dir-nav-btn[aria-pressed='true'] {
+  color: var(--text);
+  border-left-color: var(--green);
+}
+.dir-nav-btn:focus-visible,
+.dir-search:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.dir-section {
+  scroll-margin-top: 88px;
+}
+.dir-section + .dir-section {
+  margin-top: 3.5rem;
+  padding-top: 0.5rem;
+}
+.dir-section-title {
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  letter-spacing: var(--track-title);
+}
+.dir-section-title .idx {
+  order: -1;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.dir-section-title .cat-viz {
+  order: 2;
+  width: 40px;
+  margin-left: auto;
+}
+.dir-section-blurb {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-bottom: 1.4rem;
+}
+.dir-card {
+  gap: 0.6rem;
+  padding: 1.5rem 1.6rem 1.4rem;
+  transition: background var(--t-med) var(--ease-std);
+}
+a.dir-card:hover {
+  background: var(--surface);
+}
+.dir-name {
+  font-size: 1.3rem;
+  letter-spacing: -0.005em;
+}
+.dir-tagline {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+.dir-link {
+  transition: color var(--t-fast) var(--ease-std);
+}
+.dir-card:hover .dir-link {
+  color: var(--text);
+}
+.status-badge,
+.eu-badge {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  padding: 0.16rem 0.45rem;
+  color: var(--mid);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+}
+.status-tried {
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.status-recommended,
+.status-explore {
+  color: var(--mid);
+}
+.status-explore {
+  border-style: dashed;
+}
+
+/* ---- Savings ------------------------------------------------------ */
+.sv-years input:checked + span {
+  background: var(--surface3);
+  color: var(--text);
+  box-shadow: none;
+  outline: 1px solid rgba(255, 255, 255, 0.18);
+  outline-offset: -1px;
+}
+.sv-years span {
+  transition: background var(--t-fast) var(--ease-std), color var(--t-fast) var(--ease-std);
+}
+.sv-check input {
+  accent-color: var(--text);
+}
+/* Bars are grey: renting a mid grey, owning a lighter one. The result
+   (£ saved) is the one green figure. */
+.sv {
+  --sv-subs: var(--mid);
+  --sv-own: var(--muted);
+}
+.sv-row:hover .sv-bar,
+.sv-total:hover .sv-bar {
+  filter: none;
+}
+.sv-row.is-off .sv-name,
+.sv-row.is-off .sv-val {
+  opacity: 0.6;
+}
+.sv-row.is-off .sv-hint {
+  opacity: 1;
+}
+
+/* ---- AI page ------------------------------------------------------ */
+.shelf-start {
+  color: var(--muted);
+}
+
+/* ---- About: the monogram sits beside the intro only --------------- */
+.about-mark {
+  background: var(--bg);
+  min-height: 21rem;
+}
+.about-mark-glyph {
+  color: #131313;
+}
+.about-intro {
+  align-items: stretch;
+}
+.about-aside {
+  position: static;
+}
+.about-mark {
+  height: 100%;
 }
