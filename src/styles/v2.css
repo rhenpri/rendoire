@@ -1158,3 +1158,23 @@ html {
 .post-card.is-wide > .post-card-foot {
   align-self: end;
 }
+
+/* Without scripts, grid-fill.ts cannot run: finish short rows in CSS. */
+@media (scripting: none) and (min-width: 961px) {
+  .post-grid > .card:last-child:nth-child(3n + 1) {
+    grid-column: auto / span 3;
+  }
+  .post-grid > .card:last-child:nth-child(3n + 2) {
+    grid-column: auto / span 2;
+  }
+}
+@media (scripting: none) and (min-width: 721px) and (max-width: 960px) {
+  .post-grid > .card:last-child:nth-child(odd) {
+    grid-column: auto / span 2;
+  }
+}
+@media (scripting: none) and (min-width: 721px) {
+  .dir-grid > .card:last-child:nth-child(odd) {
+    grid-column: auto / span 2;
+  }
+}
