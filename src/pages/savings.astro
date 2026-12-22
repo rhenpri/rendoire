@@ -130,7 +130,7 @@ import { site } from '../config';
     /* Bar colours: renting in grey, owning in the one green. Lavender is
        for italic type only. Grey and green separate for colour-blind readers. */
     --sv-subs: var(--mid);
-    --sv-own: var(--green);
+    --sv-own: var(--muted);
     max-width: 58rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -191,9 +191,12 @@ import { site } from '../config';
   .sv-years label:first-child span {
     border-left: none;
   }
+  /* Selected: a tonal fill and a hairline. The result is the one green. */
   .sv-years input:checked + span {
-    background: var(--green);
-    color: #03130c;
+    background: var(--surface3);
+    color: var(--text);
+    outline: 1px solid rgba(255, 255, 255, 0.18);
+    outline-offset: -1px;
   }
   .sv-years input:focus-visible + span {
     outline: 2px solid var(--green);
@@ -223,7 +226,7 @@ import { site } from '../config';
     width: 1.05rem;
     height: 1.05rem;
     margin-top: 0.2rem;
-    accent-color: var(--green);
+    accent-color: var(--text);
     flex-shrink: 0;
   }
   .sv-name {
@@ -253,10 +256,10 @@ import { site } from '../config';
   .sv-num:disabled {
     opacity: 0.35;
   }
+  /* Unticked rows dim, but never below the small-text floor. */
   .sv-row.is-off .sv-name,
-  .sv-row.is-off .sv-hint,
   .sv-row.is-off .sv-val {
-    opacity: 0.45;
+    opacity: 0.6;
   }
   .sv-track {
     height: 14px;
@@ -280,7 +283,7 @@ import { site } from '../config';
   }
   .sv-row:hover .sv-bar,
   .sv-total:hover .sv-bar {
-    filter: brightness(1.18);
+    background: var(--text);
   }
   .sv-val {
     font-family: var(--fm);

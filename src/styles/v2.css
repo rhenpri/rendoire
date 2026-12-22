@@ -1050,42 +1050,6 @@ a.dir-card:hover {
   border-style: dashed;
 }
 
-/* ---- Savings ------------------------------------------------------ */
-.sv-years input:checked + span {
-  background: var(--surface3);
-  color: var(--text);
-  box-shadow: none;
-  outline: 1px solid rgba(255, 255, 255, 0.18);
-  outline-offset: -1px;
-}
-.sv-years span {
-  transition: background var(--t-fast) var(--ease-std), color var(--t-fast) var(--ease-std);
-}
-.sv-check input {
-  accent-color: var(--text);
-}
-/* Bars are grey: renting a mid grey, owning a lighter one. The result
-   (£ saved) is the one green figure. */
-.sv {
-  --sv-subs: var(--mid);
-  --sv-own: var(--muted);
-}
-.sv-row:hover .sv-bar,
-.sv-total:hover .sv-bar {
-  filter: none;
-}
-.sv-row.is-off .sv-name,
-.sv-row.is-off .sv-val {
-  opacity: 0.6;
-}
-.sv-row.is-off .sv-hint {
-  opacity: 1;
-}
-
-/* ---- AI page ------------------------------------------------------ */
-.shelf-start {
-  color: var(--muted);
-}
 
 /* ---- About: the monogram sits beside the intro only --------------- */
 .about-mark {
@@ -1113,5 +1077,51 @@ html {
 @media (prefers-reduced-motion: no-preference) {
   html:focus-within {
     scroll-behavior: smooth;
+  }
+}
+
+/* Text links in lead copy and essay footers: white with a green underline,
+   so a paragraph does not carry several green focal points. */
+.lead a,
+.article-foot a {
+  color: var(--text);
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--green-60);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.lead a:hover,
+.article-foot a:hover {
+  color: var(--green);
+  text-decoration-color: var(--green);
+}
+
+.status-badge,
+.eu-badge {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+@media (max-width: 960px) {
+  .dir-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .dir-sidebar {
+    position: static;
+  }
+  .dir-nav-btn {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .dir-nav-btn[aria-pressed='true'] {
+    border-left: 0;
+  }
+}
+@media (max-width: 720px) {
+  .dir-grid {
+    grid-template-columns: 1fr;
+  }
+  .dir-card {
+    padding: 1.25rem;
   }
 }

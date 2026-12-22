@@ -1132,7 +1132,10 @@
   font-weight: 500;
   letter-spacing: var(--eyebrow-track);
   text-transform: uppercase;
-  color: var(--green);
+  color: var(--muted);
+}
+.tok-stats {
+  font-variant-numeric: tabular-nums slashed-zero;
 }
 @media (max-width: 720px) {
   /* The hero diagram is decorative and too small to read on a phone. */
