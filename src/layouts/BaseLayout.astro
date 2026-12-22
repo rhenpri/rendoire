@@ -125,6 +125,29 @@ const csp = `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inl
           { threshold: 0.1, rootMargin: '0px 0px -40px 0px' },
         );
         els.forEach((el) => io.observe(el));
+        // A fast jump (anchor link, Home/End, smooth-scroll interrupted) can
+        // skip past an element without it ever intersecting. Reveal anything
+        // whose top is above the fold, then stop listening.
+        let ticking = false;
+        const sweep = () => {
+          ticking = false;
+          let left = 0;
+          els.forEach((el) => {
+            if (el.classList.contains('visible')) return;
+            if (el.getBoundingClientRect().top < window.innerHeight) {
+              el.classList.add('visible');
+              io.unobserve(el);
+            } else left++;
+          });
+          if (!left) window.removeEventListener('scroll', onScroll);
+        };
+        const onScroll = () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(sweep);
+          }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
       })();
     </script>
   </body>

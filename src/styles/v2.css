@@ -1104,3 +1104,14 @@ a.dir-card:hover {
 .about-mark {
   height: 100%;
 }
+
+/* Smooth scrolling only for in-page links the visitor follows (the link
+   has focus), never for script-driven scrolling. */
+html {
+  scroll-behavior: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within {
+    scroll-behavior: smooth;
+  }
+}
