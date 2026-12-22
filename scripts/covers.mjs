@@ -48,12 +48,13 @@ const font = (pkg, file) =>
   `data:font/woff2;base64,${readFileSync(join(root, 'node_modules', pkg, 'files', file)).toString('base64')}`;
 
 // Pull the glyph SVG bodies straight out of the component, so covers match the site.
-// Lavender is for italic type only, so glyph parts drawn in it go grey here.
+// One green per cover: the emphasis words. Glyph parts, green or lavender on
+// the site, are drawn grey here.
 const miniviz = readFileSync(join(root, 'src/components/MiniViz.astro'), 'utf8');
 const glyph = (key) => {
   const m = new RegExp(`^\\s+${key}: \`([\\s\\S]*?)\`,$`, 'm').exec(miniviz);
   if (!m) throw new Error(`no MiniViz glyph "${key}"`);
-  return m[1].replaceAll('var(--purple)', '#8f8f8f');
+  return m[1].replaceAll('var(--purple)', '#8f8f8f').replaceAll('var(--green)', '#b0b0b0').replaceAll('var(--red)', '#8f8f8f');
 };
 
 const titleOf = (slug) => {
@@ -64,7 +65,8 @@ const titleOf = (slug) => {
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 // v2 "editorial broadcast": flat black, one green focal point (the last words
-// of the title), hairline structure, mono labels. No gradients or glow.
+// of the title), a grey glyph in a hairline panel. No small print: covers are
+// shown at card size, where anything under the title would be unreadable.
 const page = ({ title, kicker, glyphSvg, accent }) => {
   const words = title.split(' ');
   const head = esc(words.slice(0, words.length - accent).join(' '));
@@ -90,7 +92,6 @@ h1 {
   font-optical-sizing: auto;
   font-variation-settings: 'SOFT' 50, 'WONK' 0;
   letter-spacing: -0.008em;
-  margin-top: 40px;
   text-wrap: balance;
 }
 h1 em { font-style: normal; color: var(--green); }
@@ -103,9 +104,8 @@ h1 em { font-style: normal; color: var(--green); }
 .panel { height: 500px; border: 1px solid rgba(255,255,255,0.14); border-radius: 6px; background: #101010; display: grid; place-items: center; }
 .panel svg { width: 400px; height: auto; }
 </style></head><body>
-<div><span class="kicker"><b>//</b>${esc(kicker)}</span><h1>${head} <em>${tail}</em></h1></div>
+<div><h1>${head} <em>${tail}</em></h1></div>
 <div class="panel"><svg viewBox="0 0 120 80" fill="none">${glyphSvg}</svg></div>
-<div class="foot"><span>rendoire.com</span><span>Essay</span></div>
 </body></html>`;
 };
 
