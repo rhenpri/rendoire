@@ -747,11 +747,9 @@ svg:is(.pillar-viz, .term-viz, .cat-viz) {
     padding: 1.2rem 0;
   }
   .savings-label,
+  .savings-figure,
   .savings-detail {
-    grid-column: 1 / -1;
-  }
-  .savings-figure {
-    grid-row: 2;
+    grid-column: 1 / span 2;
   }
   .savings-detail {
     flex-direction: column;

@@ -798,7 +798,6 @@
   transition: border-color var(--t-fast) var(--ease-std);
 }
 .tok-input:focus {
-  outline: none;
   border-color: var(--green);
 }
 .tok-out {
@@ -864,7 +863,13 @@
 }
 .emb-pt {
   cursor: pointer;
+}
+.emb-pt:focus {
   outline: none;
+}
+.emb-pt:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
 }
 .emb-pt circle {
   fill: var(--muted);

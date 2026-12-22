@@ -16,7 +16,7 @@ const fill = (grid: HTMLElement) => {
   const rest = shown.length % cols;
   if (!rest) return;
   const last = shown[shown.length - 1];
-  last.style.gridColumn = `span ${cols - rest + 1}`;
+  last.style.gridColumn = `auto / span ${cols - rest + 1}`;
   last.classList.add('is-wide');
 };
 
