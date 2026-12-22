@@ -1106,6 +1106,7 @@ html {
   }
   .dir-sidebar {
     position: static;
+    gap: 0.35rem 1.25rem;
   }
   .dir-nav-btn {
     border-left: 0;
@@ -1139,11 +1140,17 @@ html {
 .post-card.is-wide > .post-card-media {
   grid-column: 1;
   grid-row: 1 / -1;
-  align-self: start;
-  margin: -1.75rem 0 0 -1.75rem;
+  align-self: stretch;
+  margin: -1.75rem 0 -1.75rem -1.75rem;
   border-bottom: 0;
+  border-right: var(--hair);
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: auto;
+}
+.post-card.is-wide > .post-card-media img {
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
 }
 .post-card.is-wide > .post-meta {
   margin-top: 0.25rem;

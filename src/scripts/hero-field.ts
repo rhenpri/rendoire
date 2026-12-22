@@ -9,7 +9,10 @@ if (canvas && ctx) {
   const COLS = 24;
   const ROWS = 13;
   const LOOSE = [176, 176, 176]; // --text-muted: grey while loose
-  const SET = [62, 207, 142]; // --green: only once the grid is set
+  const SET = [143, 143, 143]; // --mid: the set grid is grey
+  const FOCAL = [62, 207, 142]; // --green: one small block, the field's focal point
+  // A 4 × 3 block near the right edge settles green, like the block cursor.
+  const isFocal = (col: number, row: number) => col >= COLS - 6 && col < COLS - 2 && row >= 5 && row < 8;
 
   // Timeline, in seconds.
   // A short scene: under the spec's ~1.7s cap for a camera move.
@@ -94,10 +97,11 @@ if (canvas && ctx) {
       const base = Math.max(1.1, pitch * 0.1);
       const looseAlpha = 0.2 + 0.45 * ((lift + 1) / 2);
       // Once set, a dot holds still: one settle, no repeating pulse.
-      const setAlpha = d.blink < 0.12 ? 0.24 : 0.82;
+      const setAlpha = isFocal(d.col, d.row) ? 1 : d.blink < 0.12 ? 0.24 : 0.7;
       const alpha = looseAlpha + (setAlpha - looseAlpha) * p;
       const radius = base * (1 + 0.75 * lift);
-      const c = LOOSE.map((v, i) => Math.round(v + (SET[i] - v) * p));
+      const target = isFocal(d.col, d.row) ? FOCAL : SET;
+      const c = LOOSE.map((v, i) => Math.round(v + (target[i] - v) * p));
 
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);

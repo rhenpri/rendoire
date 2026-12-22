@@ -743,7 +743,7 @@
   transition: transform var(--t-slow) var(--ease-out), background var(--t-med) var(--ease-std);
 }
 .att-word.is-top .att-bar i {
-  background: var(--text);
+  background: var(--muted);
 }
 .att-w {
   padding: 0.35rem 0.6rem;

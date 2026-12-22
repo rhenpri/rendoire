@@ -1617,10 +1617,10 @@ a.tag:hover {
   animation: vz-dash 2.4s linear infinite;
 }
 .vz-pulse {
-  animation: vz-pulse 2.6s var(--var(--ease-std)-std) infinite;
+  animation: vz-pulse 2.6s var(--ease-std) infinite;
 }
 .vz-pulse-alt {
-  animation: vz-pulse 2.6s var(--var(--ease-std)-std) infinite;
+  animation: vz-pulse 2.6s var(--ease-std) infinite;
   animation-delay: 1.3s;
 }
 @keyframes vz-dash {
@@ -1706,7 +1706,7 @@ a.tag:hover {
   transform: translateY(-1.5px) scaleY(1.08);
 }
 .pint-bubbles circle {
-  animation: pint-rise 3.2s var(--var(--ease-std)-in) infinite;
+  animation: pint-rise 3.2s var(--ease-in) infinite;
   opacity: 0;
 }
 .pint-bubbles circle:nth-child(2) { animation-delay: 0.8s; }

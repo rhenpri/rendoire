@@ -162,6 +162,16 @@ const updatedLabel = updated?.toLocaleDateString('en-GB', { year: 'numeric', mon
       { rootMargin: '-20% 0px -70% 0px' },
     );
     sections.forEach((s) => io.observe(s));
+    // The observer band never fires for the first section at the very top
+    // of the page, so the last active item would stay lit. Reset it there.
+    window.addEventListener(
+      'scroll',
+      () => {
+        const first = sections[0];
+        if (first && window.scrollY < first.offsetTop - window.innerHeight * 0.2) setActive(first.id);
+      },
+      { passive: true },
+    );
 
     const search = document.getElementById('dir-search');
     const empty = document.getElementById('dir-empty');
