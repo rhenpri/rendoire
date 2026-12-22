@@ -1147,10 +1147,15 @@ html {
   height: auto;
   aspect-ratio: auto;
 }
+.post-card.is-wide > .post-card-media {
+  background: var(--bg);
+}
+/* Contain, not cover: the cover's own black ground meets the card's, so the
+   whole cover shows, centred, with no crop and no visible letterbox. */
 .post-card.is-wide > .post-card-media img {
   height: 100%;
-  object-fit: cover;
-  object-position: left center;
+  object-fit: contain;
+  object-position: center;
 }
 .post-card.is-wide > .post-meta {
   margin-top: 0.25rem;
