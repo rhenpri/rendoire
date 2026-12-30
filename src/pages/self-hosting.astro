@@ -6,6 +6,7 @@ import { categories, statusLabel } from '../data/self-hosting';
 import MiniViz from '../components/MiniViz.astro';
 import ConceptVideo from '../components/ConceptVideo.astro';
 import { hostConcepts, videos } from '../data/videos';
+import FlowDiagram from '../components/ai/FlowDiagram.astro';
 import '../styles/gloss.css';
 
 import { execSync } from 'node:child_process';
@@ -23,8 +24,8 @@ const euResources = [
   { name: 'Creative Commons', desc: 'Open licensing that keeps content and culture shareable.', href: 'https://creativecommons.org' },
 ];
 
-const concepts = hostConcepts.filter((c) => videos[c.slug]);
-const groups = ['Start here', 'Reaching it', 'Keeping it'].filter((g) => concepts.some((c) => c.group === g));
+const concepts = hostConcepts.filter((c) => videos[c.slug] || c.flow);
+const groups = ['Start here', 'Reaching it', 'Keeping it', 'Building on it'].filter((g) => concepts.some((c) => c.group === g));
 const linkOf = (name: string) => categories.flatMap((c) => c.items).find((i) => i.name === name)?.link;
 const pad = (i: number) => String(i + 1).padStart(2, '0');
 const domain = (url: string) => new URL(url).hostname.replace(/^www\./, '');
@@ -125,7 +126,7 @@ const updatedLabel = updated?.toLocaleDateString('en-GB', { year: 'numeric', mon
       <div class="section-label">How it works</div>
       <h2 class="section-title" id="how-h">The ideas <em>underneath</em></h2>
       <p class="lead" style="margin-top:-1rem; margin-bottom:2rem;">
-        What the tools above are actually doing. Each one is a short video, with a written version below it.
+        What the tools above are actually doing. Most are short videos with a written version below. The rest are diagrams you can step through.
       </p>
       <div class="gloss-explorer" data-gloss>
         <div class="gloss-index" role="tablist" aria-label="Concepts" aria-orientation="vertical">
@@ -150,12 +151,14 @@ const updatedLabel = updated?.toLocaleDateString('en-GB', { year: 'numeric', mon
               <h3 class="gloss-term">{c.term}</h3>
               <p class="gloss-def">{c.def}</p>
               <ConceptVideo slug={c.slug} />
+              {c.flow && <FlowDiagram flow={c.flow} compact />}
               {c.tools.length > 0 && (
                 <p class="gloss-tools">
                   Tools for this:{' '}
                   {c.tools.map((t, j) => <>{j > 0 && ', '}<a href={linkOf(t)} target="_blank" rel="noopener">{t}</a></>)}
                 </p>
               )}
+              {c.post && <p class="gloss-tools">Read more: <a href={c.post.href}>{c.post.title}</a></p>}
             </div>
           ))}
         </div>
@@ -192,6 +195,7 @@ const updatedLabel = updated?.toLocaleDateString('en-GB', { year: 'numeric', mon
 
 <script>
   import '../scripts/gloss.ts';
+  import '../scripts/flow.ts';
 </script>
 
 <script>

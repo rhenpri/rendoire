@@ -1198,3 +1198,10 @@ html {
     grid-column: auto / span 2;
   }
 }
+
+/* Tables in essays: hairline rows, mono headings, first column kept readable. */
+.article-body table { width: 100%; border-collapse: collapse; margin: 1.75rem 0 2.25rem; font-size: 0.95em; line-height: 1.5; }
+.article-body th { padding: 0 1rem 0.65rem 0; border-bottom: 1px solid var(--border-strong, var(--border)); font: 500 0.75rem/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; text-align: left; color: var(--text-muted); }
+.article-body td { padding: 0.85rem 1rem 0.85rem 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.article-body td:first-child { width: 34%; overflow-wrap: anywhere; }
+.article-body :is(th, td):last-child { padding-right: 0; }

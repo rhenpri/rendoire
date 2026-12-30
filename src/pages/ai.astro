@@ -9,13 +9,13 @@ import Tokens from '../components/ai/Tokens.astro';
 import EmbedMap from '../components/ai/EmbedMap.astro';
 import ConceptVideo from '../components/ConceptVideo.astro';
 import { videos, termVideo, stageVideo } from '../data/videos';
-import { books, stages, glossary } from '../data/ai';
+import { books, stages, glossary, groupPost } from '../data/ai';
 import { withRef, bookRel, hasReferral } from '../config';
 import '../styles/ai.css';
 import '../styles/gloss.css';
 
 const bookByTitle = new Map(books.map((b) => [b.title, b]));
-const groups = ['Core', 'Architecture', 'Ops'];
+const groups = ['Core', 'Architecture', 'Ops', 'Building with agents'];
 
 const pubLabel = (p: string) => (p === 'oreilly' ? 'O\u2019Reilly' : p === 'manning' ? 'Manning' : 'Independent');
 
@@ -205,6 +205,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
               {termVideo[t.term] && <ConceptVideo slug={termVideo[t.term]} />}
               <FlowDiagram flow={t.flow} compact />
               {t.tryIt && <a class="gloss-try" href={t.tryIt.href}>{t.tryIt.label} <span class="arrow" aria-hidden="true">↑</span></a>}
+              {groupPost[t.group] && <p class="gloss-tools">Read more: <a href={groupPost[t.group].href}>{groupPost[t.group].title}</a></p>}
             </div>
           ))}
         </div>

@@ -392,6 +392,26 @@ const FIGS = [
       <div style="position:absolute;left:470px;top:548px;width:360px;text-align:center"><div class="k p" style="font-size:18px">Session</div><div style="font-size:24px">survives sleep</div></div>
     </div>`, { t: 'A games console as a terminal', s: 'Everything a coding session needs, in two hands', src: 'Stylised. Button mapping simplified.' }),
   },
+
+  // Some Apps Should Only Have One User
+  {
+    slug: 'some-apps-should-only-have-one-user', name: 'screen-to-client',
+    html: page(`<div class="row" style="gap:14px">${[
+      ['1', 'Watch', 'Use the site with developer tools open', '214 requests', 'm'],
+      ['2', 'Find', 'The one that returns the data', 'GET /timetable?stop=42', 'm'],
+      ['3', 'Describe', 'What it asks for, what comes back', '{ route, due }', 'm'],
+      ['4', 'Client', 'The agent writes and tests it', 'next_bus(42) → 08:12', ''],
+    ].map(([n, h, d, code, c], i) => `${i ? '<span class="arrow">→</span>' : ''}<div class="card ${c ? '' : 'g'}" style="flex:1;padding:28px 24px;display:flex;flex-direction:column"><div class="k ${c}">Step ${n}</div><div class="h">${h}</div><div class="d" style="min-height:110px">${d}</div><div style="font-family:M;font-size:19px;white-space:nowrap;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:${c ? 'var(--text)' : 'var(--g)'}">${code}</div></div>`).join('')}</div>`,
+      { t: 'From their screen to your client', s: 'Your own account, your own data, and only if there is no official API', foot: 'Most of the job is watching. The code at the end is short.', src: 'Illustration. The service is made up.' }),
+  },
+  {
+    slug: 'some-apps-should-only-have-one-user', name: 'vibe-or-engineering',
+    html: page(`<div class="row" style="gap:36px">${[
+      ['m', '', 'Vibe coding', [['Who types', 'The model'], ['Who reads the code', 'Nobody'], ['How you check it', 'It looks right'], ['Good for', 'A weekend throwaway']]],
+      ['', 'g', 'Agentic engineering', [['Who types', 'The agent'], ['Who sets the limits', 'You'], ['How you check it', 'Tests, then you'], ['Good for', 'Anything you rely on']]],
+    ].map(([k, c, h, rows]) => `<div class="card ${c}" style="flex:1;padding:36px 40px"><div class="h" style="font-size:42px;margin:0 0 20px">${h}</div>${rows.map(([a, b]) => `<div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:20px 0"><span class="k m" style="font-size:18px">${a}</span><span style="font-size:29px;color:${k ? 'var(--text)' : 'var(--g)'}">${b}</span></div>`).join('')}</div>`).join('')}</div>`,
+      { t: 'Same tools, different job', s: 'The difference is who answers for the result', foot: 'Both are fine. Knowing which one you are doing is the important part.', src: 'Terms: Andrej Karpathy (2025) and Simon Willison.' }),
+  },
 ];
 
 const only = process.argv.slice(2);

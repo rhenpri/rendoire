@@ -629,4 +629,95 @@ export const glossary: Term[] = [
       ],
     },
   },
+  {
+    term: 'API', group: 'Building with agents', viz: 'mcp',
+    def: 'The agreed way two pieces of software ask each other for things. Short for application programming interface.',
+    flow: {
+      columns: [[n('app', 'App', 'the screen you see')], [n('req', 'Request', 'an address and a question')], [n('srv', 'Server', 'holds the data')], [n('res', 'Reply', 'data in a known shape')]],
+      steps: [
+        { focus: ['app', 'req'], caption: 'An app needs something, so it sends a request to a known address.' },
+        { focus: ['srv'], caption: 'The server checks who is asking and finds the data.' },
+        { focus: ['res'], caption: 'The reply comes back in an agreed shape, so any program that knows it can use the data.' },
+      ],
+    },
+  },
+  {
+    term: 'Reverse engineering', group: 'Building with agents', viz: 'graph',
+    def: 'Working out how something works from the outside, without the plans. For an app, that usually means watching what it asks its server for.',
+    flow: {
+      columns: [[n('use', 'Use it', 'as normal')], [n('watch', 'Watch', 'record the requests')], [n('map', 'Describe', 'what each one does')], [n('client', 'Client', 'your own code asks')]],
+      steps: [
+        { focus: ['use', 'watch'], caption: 'Use the app as normal while a tool records every request it makes.' },
+        { focus: ['map'], caption: 'Find the few requests that matter and write down what they ask for and return.' },
+        { focus: ['client'], caption: 'A small client can then ask for the same data. Keep to your own devices and accounts, and check the terms.' },
+      ],
+    },
+  },
+  {
+    term: 'Coding agent', group: 'Building with agents', viz: 'agent',
+    def: 'An agent that can write code and run it, so it sees its own mistakes and has another go.',
+    flow: {
+      columns: [[n('goal', 'Goal', 'what to build')], [n('write', 'Write', 'change the code')], [n('run', 'Run', 'the app or its tests')], [n('read', 'Read', 'errors and output')], [n('person', 'You', 'check the result')]],
+      steps: [
+        { focus: ['goal', 'write'], caption: 'You describe the goal, and the agent writes a first version.' },
+        { focus: ['run', 'read'], caption: 'It runs the code and reads what happened. An error becomes the next instruction.' },
+        { focus: ['person'], caption: 'When it believes it is finished, a person still decides whether it is right.' },
+      ],
+      loop: 'It failed: back to write',
+    },
+  },
+  {
+    term: 'Agent harness', group: 'Building with agents', viz: 'automation',
+    def: 'The software around a model that turns it into a useful agent: its tools, memory, permissions and checks.',
+    flow: {
+      columns: [[n('model', 'Model', 'suggests the next step')], [n('perm', 'Permissions', 'is it allowed?')], [n('tools', 'Tools', 'do the work'), n('mem', 'Memory', 'keep what matters')], [n('check', 'Checks', 'did it work?')]],
+      steps: [
+        { focus: ['model'], caption: 'On its own, a model only produces text. It cannot open a file or run a test.' },
+        { focus: ['perm', 'tools', 'mem'], caption: 'The harness decides what is allowed, runs the tools and remembers what happened.' },
+        { focus: ['check'], caption: 'It then tests the result. The same model can do much better or worse depending on its harness.' },
+      ],
+      loop: 'Not finished: back to the model',
+    },
+  },
+  {
+    term: 'Vibe coding', group: 'Building with agents', viz: 'token',
+    def: 'Building software with AI without reading the code. Fine for a throwaway, risky for anything other people rely on.',
+    flow: {
+      columns: [[n('ask', 'Ask', 'in plain English')], [n('code', 'Code', 'nobody reads it')], [n('look', 'Look', 'does it seem to work?')], [n('eng', 'Agentic engineering', 'tested and answered for')]],
+      steps: [
+        { focus: ['ask', 'code'], caption: 'You describe what you want and accept whatever the model writes.' },
+        { focus: ['look'], caption: 'If it looks right, you carry on. Problems you cannot see stay hidden.' },
+        { focus: ['eng'], caption: 'Agentic engineering uses the same tools, but a person sets limits, tests the result and answers for it.' },
+      ],
+    },
+  },
+  {
+    term: 'Generative UI', group: 'Building with agents', viz: 'media',
+    def: 'A screen the model makes for you on the spot, such as a form or a chart, instead of answering with a paragraph.',
+    flow: {
+      columns: [[n('q', 'Question', 'compare these two')], [n('m', 'Model', 'picks the right layout')], [n('parts', 'Approved parts', 'cards, charts, buttons')], [n('ui', 'Screen', 'made for this question')]],
+      steps: [
+        { focus: ['q', 'm'], caption: 'Some answers are easier to use than to read, so the model chooses a layout.' },
+        { focus: ['parts'], caption: 'It usually builds from a set of approved parts, which keeps the result safe and consistent.' },
+        { focus: ['ui'], caption: 'You get a working screen for this one question. It can disappear when you are done.' },
+      ],
+    },
+  },
+  {
+    term: 'Disposable application', group: 'Building with agents', viz: 'token',
+    def: 'Software built for one job, then deliberately retired once that job is done. It makes sense now that a first version is quick to build.',
+    flow: {
+      columns: [[n('need', 'Need', 'one clear job')], [n('build', 'Build', 'an agent helps')], [n('use', 'Use', 'while it is useful')], [n('retire', 'Retire', 'delete it, keep the data')]],
+      steps: [
+        { focus: ['need', 'build'], caption: 'There is one clear job to do, and an agent can help build a small app for it quickly.' },
+        { focus: ['use'], caption: 'It earns its place for a week, a project or a season. It never needs to suit anybody else.' },
+        { focus: ['retire'], caption: 'Then it goes, on purpose. Forgotten apps still have access to your data, so decide the end date at the start.' },
+      ],
+    },
+  },
 ];
+
+/** The essay that explains a whole group of terms. */
+export const groupPost: Record<string, { href: string; title: string }> = {
+  'Building with agents': { href: '/blog/some-apps-should-only-have-one-user/', title: 'Some Apps Should Only Have One User' },
+};

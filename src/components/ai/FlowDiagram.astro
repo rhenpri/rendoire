@@ -2,8 +2,9 @@
 // A stepped flow diagram in the v2 diagram language: hairline nodes, the
 // current step as a filled green chip, edges ending in a small dot. Columns run
 // left to right, and top to bottom on phones. Works without scripts (all nodes
-// shown, first caption); src/scripts/ai-page.ts adds stepping.
+// shown, first caption); src/scripts/flow.ts adds stepping.
 import type { Flow } from '../../data/ai';
+import '../../styles/flow.css';
 
 interface Props {
   flow: Omit<Flow, 'id' | 'title'> & { id?: string; title?: string };

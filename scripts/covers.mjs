@@ -19,6 +19,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 // slug → glyph (a key in src/components/MiniViz.astro), kicker, and how many
 // trailing words of the title to set in green.
 const COVERS = {
+  'some-apps-should-only-have-one-user': { glyph: 'agent', kicker: 'AI · Taking my devices back', accent: 2 },
   'the-safety-was-never-in-the-model': { glyph: 'hallucination', kicker: 'AI · Between the model and the real world', accent: 2 },
   'the-models-were-the-easy-part': { glyph: 'mcp', kicker: 'AI · Between the model and the real world', accent: 2 },
   'built-different-the-structural-shift-of-agentic-ai': { glyph: 'agent', kicker: 'AI · Between the model and the real world', accent: 1, title: 'Built Different' },
