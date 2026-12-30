@@ -464,6 +464,21 @@ svg:is(.pillar-viz, .term-viz, .cat-viz) {
 }
 
 /* ---- Home: renting vs owning, a hairline row with one figure. ----- */
+/* Latest video: the essay card again, with a title sized so the thumbnail sets the height. */
+.home-video {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+.video-card .featured-title {
+  font-size: clamp(1.35rem, 2.1vw, 1.7rem);
+  line-height: 1.2;
+}
+.video-card .featured-desc {
+  font-family: var(--fb);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
 .home-savings {
   padding-top: 1.5rem;
 }

@@ -7,11 +7,15 @@ import PostCard from '../components/blog/PostCard.astro';
 import Subscribe from '../components/Subscribe.astro';
 import { getPosts } from '../lib/blog';
 import { site, person, author } from '../config';
+import { channelVideos, watchUrl } from '../data/youtube';
 import { subscriptions, owning, defaultHorizon, currencies, defaultCurrency } from '../data/savings';
 
 const posts = await getPosts();
 const featured = posts.find((p) => p.featured) ?? posts[0];
 const recent = posts.filter((p) => p.slug !== featured?.slug).slice(0, 6);
+
+const video = channelVideos[0];
+const videoDate = video && new Date(video.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 const pillars = [
   {
@@ -125,6 +129,30 @@ const jsonLd = {
         ))}
       </div>
     </nav>
+
+    {video && (
+      <section class="container home-video" aria-label="Latest video">
+        <a href={watchUrl(video)} target="_blank" rel="noopener" class="featured-card video-card">
+          <div class="featured-body">
+            <div class="featured-top">
+              <span class="featured-kicker"><span class="slash" aria-hidden="true">//</span> Latest video</span>
+              <h2 class="featured-title">{video.title}</h2>
+              <p class="featured-desc">{video.desc}</p>
+            </div>
+            <div class="featured-foot">
+              <span class="post-meta">
+                <time datetime={video.date}>{videoDate}</time>
+                <span>{video.time}</span>
+              </span>
+              <span class="featured-read">Watch on YouTube <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </div>
+          <div class="featured-media">
+            <Image src={video.thumb} alt="" widths={[480, 800, 1200]} sizes="(max-width: 960px) 100vw, 520px" loading="lazy" />
+          </div>
+        </a>
+      </section>
+    )}
 
     <section class="container home-savings">
       <a href="/savings/" class="savings-row">

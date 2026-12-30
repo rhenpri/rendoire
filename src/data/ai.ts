@@ -355,6 +355,7 @@ export const stages: Stage[] = [
     resources: [
       { title: 'Intro to Large Language Models', by: 'Andrej Karpathy', type: 'Video', time: '1 h', url: 'https://www.youtube.com/watch?v=zjkBMFhNj_g', note: 'The best hour-long overview of what an LLM is and is not.' },
       { title: 'Transformers, the tech behind LLMs', by: '3Blue1Brown', type: 'Video', time: '30 min', url: 'https://www.youtube.com/watch?v=wjZofJX0v4M', note: 'How text flows through a GPT, drawn beautifully.' },
+      { title: 'Code or weights?', by: 'rendoire', type: 'Video', time: '2 min', url: 'https://www.youtube.com/watch?v=6itcj3SHzjU', note: 'What a model is actually made of, told through the theft of Gemini’s code.' },
       { title: 'LLM Course', by: 'Hugging Face', type: 'Course', time: 'Self-paced', url: 'https://huggingface.co/learn/llm-course', note: 'Tokenisers, fine-tuning and the open model ecosystem, with code.' },
       { title: 'Let’s build the GPT Tokenizer', by: 'Andrej Karpathy', type: 'Video', time: '2 h', url: 'https://www.youtube.com/watch?v=zduSFxRajkE', note: 'Why tokens explain so many odd model behaviours.' },
       { title: 'Prompt engineering overview', by: 'Anthropic', type: 'Docs', time: '1 h', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview', note: 'Practical, tested techniques for getting reliable output.' },
