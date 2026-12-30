@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:01.950
+You launch a model and it works.
+
+00:00:01.950 --> 00:00:04.490
+A year later the code hasn't changed,
+
+00:00:04.490 --> 00:00:06.100
+the model hasn't changed,
+
+00:00:06.100 --> 00:00:07.650
+and the answers are worse.
+
+00:00:07.650 --> 00:00:08.920
+So what happened?
+
+00:00:08.920 --> 00:00:10.050
+The world moved.
+
+00:00:10.050 --> 00:00:11.121
+Prices went up,
+
+00:00:11.121 --> 00:00:13.120
+people started using new words,
+
+00:00:13.120 --> 00:00:15.480
+and customers changed how they behave.
+
+00:00:15.480 --> 00:00:16.660
+The live data no longer
+
+00:00:16.660 --> 00:00:19.400
+looks like the training data. That's drift.
+
+00:00:19.400 --> 00:00:22.100
+Nothing crashes, so nobody notices.
+
+00:00:22.100 --> 00:00:23.250
+You have to measure it.
+
+00:00:23.250 --> 00:00:25.740
+Score the model on fresh examples,
+
+00:00:25.740 --> 00:00:27.310
+set an alert for when it slips,
+
+00:00:27.310 --> 00:00:28.500
+and then retrain it.

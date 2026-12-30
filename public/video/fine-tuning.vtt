@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:02.700
+You want every answer in your own house style.
+
+00:00:02.700 --> 00:00:04.970
+You could explain the style in every prompt,
+
+00:00:04.970 --> 00:00:06.730
+or you could teach the model once.
+
+00:00:06.730 --> 00:00:08.290
+Fine-tuning takes a model
+
+00:00:08.290 --> 00:00:09.810
+that's already trained,
+
+00:00:09.810 --> 00:00:12.270
+and trains it a little more on your examples.
+
+00:00:12.270 --> 00:00:14.500
+Usually hundreds or thousands of them,
+
+00:00:14.500 --> 00:00:16.500
+showing exactly what good looks like.
+
+00:00:16.500 --> 00:00:18.420
+It's great for style and format.
+
+00:00:18.420 --> 00:00:20.260
+It's a poor way to teach facts,
+
+00:00:20.260 --> 00:00:22.020
+because facts change and you'd
+
+00:00:22.020 --> 00:00:23.160
+have to train it again.
+
+00:00:23.160 --> 00:00:24.780
+Try a better prompt first.
+
+00:00:24.780 --> 00:00:27.310
+It's cheaper, and you can undo it.

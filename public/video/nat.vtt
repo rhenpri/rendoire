@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.270 --> 00:00:02.800
+Your house usually has one public address.
+
+00:00:02.800 --> 00:00:04.280
+Behind it, your phone,
+
+00:00:04.280 --> 00:00:05.730
+your laptop and your telly
+
+00:00:05.730 --> 00:00:07.010
+all have private ones
+
+00:00:07.010 --> 00:00:08.610
+that nobody outside can reach.
+
+00:00:08.610 --> 00:00:10.380
+Your router keeps a list.
+
+00:00:10.380 --> 00:00:12.380
+When your laptop asks for a page,
+
+00:00:12.380 --> 00:00:13.820
+the router notes it down,
+
+00:00:13.820 --> 00:00:16.300
+and sends the reply back to the right device.
+
+00:00:16.300 --> 00:00:17.870
+That's called NAT.
+
+00:00:17.870 --> 00:00:20.270
+But if somebody knocks from outside,
+
+00:00:20.270 --> 00:00:21.870
+there's no note on the list,
+
+00:00:21.870 --> 00:00:23.190
+so the router drops it.
+
+00:00:23.190 --> 00:00:25.700
+That's good for safety, and it's exactly why
+
+00:00:25.700 --> 00:00:28.670
+reaching your own server from outside is hard.

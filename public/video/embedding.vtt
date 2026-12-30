@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.210 --> 00:00:02.000
+How does a computer know that a kitten
+
+00:00:02.000 --> 00:00:04.160
+is closer to a cat than to a car?
+
+00:00:04.160 --> 00:00:06.900
+It turns each word into a list of numbers,
+
+00:00:06.900 --> 00:00:09.470
+and treats that list like a position on a map.
+
+00:00:09.470 --> 00:00:11.160
+Things with similar meanings
+
+00:00:11.160 --> 00:00:12.410
+land close together.
+
+00:00:12.410 --> 00:00:15.230
+Animals over here, vehicles over there.
+
+00:00:15.230 --> 00:00:17.200
+Nobody places them by hand.
+
+00:00:17.200 --> 00:00:18.720
+The positions are learned
+
+00:00:18.720 --> 00:00:20.070
+from how words get used.
+
+00:00:20.070 --> 00:00:21.690
+So searching by meaning is just
+
+00:00:21.690 --> 00:00:23.310
+finding the nearest points.
+
+00:00:23.310 --> 00:00:25.910
+Search for puppy, and you can find a page
+
+00:00:25.910 --> 00:00:28.820
+about dogs that never uses the word puppy.

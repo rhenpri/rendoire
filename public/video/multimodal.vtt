@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:02.720
+You take a photo of your boiler and ask,
+
+00:00:02.720 --> 00:00:03.851
+what does this light mean?
+
+00:00:03.851 --> 00:00:06.040
+That's two kinds of input at once:
+
+00:00:06.040 --> 00:00:07.850
+a picture, and a question.
+
+00:00:07.850 --> 00:00:09.150
+A multimodal model chops
+
+00:00:09.150 --> 00:00:10.850
+the picture into small patches,
+
+00:00:10.850 --> 00:00:12.850
+and the question into tokens.
+
+00:00:12.850 --> 00:00:14.170
+Then it turns both into
+
+00:00:14.170 --> 00:00:15.740
+the same kind of numbers.
+
+00:00:15.740 --> 00:00:17.691
+Both are just numbers now,
+
+00:00:17.691 --> 00:00:19.090
+so the model can connect
+
+00:00:19.090 --> 00:00:20.630
+the word light to the patch
+
+00:00:20.630 --> 00:00:21.601
+where the light is.
+
+00:00:21.601 --> 00:00:24.000
+Sound and video can work in the same way.

@@ -4,6 +4,9 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import { categories, statusLabel } from '../data/self-hosting';
 import MiniViz from '../components/MiniViz.astro';
+import ConceptVideo from '../components/ConceptVideo.astro';
+import { hostConcepts, videos } from '../data/videos';
+import '../styles/gloss.css';
 
 import { execSync } from 'node:child_process';
 
@@ -20,6 +23,10 @@ const euResources = [
   { name: 'Creative Commons', desc: 'Open licensing that keeps content and culture shareable.', href: 'https://creativecommons.org' },
 ];
 
+const concepts = hostConcepts.filter((c) => videos[c.slug]);
+const groups = ['Start here', 'Reaching it', 'Keeping it'].filter((g) => concepts.some((c) => c.group === g));
+const linkOf = (name: string) => categories.flatMap((c) => c.items).find((i) => i.name === name)?.link;
+const pad = (i: number) => String(i + 1).padStart(2, '0');
 const domain = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 const total = categories.reduce((n, c) => n + c.items.length, 0);
 
@@ -48,7 +55,7 @@ const updatedLabel = updated?.toLocaleDateString('en-GB', { year: 'numeric', mon
       An opinionated list: things I've used, plus a few I'm keeping an eye on. Self-hosted
       services first, then the privacy apps and hardware that go with them. Every link goes
       straight to the project. Wondering if it is worth it? <a href="/savings/">Work out what
-      it saves</a>.
+      it saves</a>. New to this? Start with <a href="#how-it-works">how it works</a>.
     </p>
     <p class="fine-print">
       {total} tools in {categories.length} categories{updated && (
@@ -113,6 +120,48 @@ const updatedLabel = updated?.toLocaleDateString('en-GB', { year: 'numeric', mon
       </div>
     </div>
 
+    <!-- The ideas behind the tools: pick one, watch or read it. -->
+    <section class="gloss" id="how-it-works" aria-labelledby="how-h">
+      <div class="section-label">How it works</div>
+      <h2 class="section-title" id="how-h">The ideas <em>underneath</em></h2>
+      <p class="lead" style="margin-top:-1rem; margin-bottom:2rem;">
+        What the tools above are actually doing. Each one is a short video, with a written version below it.
+      </p>
+      <div class="gloss-explorer" data-gloss>
+        <div class="gloss-index" role="tablist" aria-label="Concepts" aria-orientation="vertical">
+          {groups.map((group) => (
+            <>
+              <span class="gloss-group" aria-hidden="true">{group}</span>
+              {concepts.filter((c) => c.group === group).map((c) => {
+                const i = concepts.indexOf(c);
+                return (
+                  <button type="button" role="tab" class="gloss-tab" id={`idea-${c.slug}-tab`} aria-controls={`idea-${c.slug}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+                    {c.term}
+                  </button>
+                );
+              })}
+            </>
+          ))}
+        </div>
+        <div class="gloss-panels">
+          {concepts.map((c, i) => (
+            <div class="gloss-panel" role="tabpanel" id={`idea-${c.slug}`} aria-labelledby={`idea-${c.slug}-tab`} data-active={i === 0 ? '' : undefined}>
+              <p class="gloss-kicker"><span class="slash" aria-hidden="true">//</span> {c.group} · {pad(i)} of {concepts.length}</p>
+              <h3 class="gloss-term">{c.term}</h3>
+              <p class="gloss-def">{c.def}</p>
+              <ConceptVideo slug={c.slug} />
+              {c.tools.length > 0 && (
+                <p class="gloss-tools">
+                  Tools for this:{' '}
+                  {c.tools.map((t, j) => <>{j > 0 && ', '}<a href={linkOf(t)} target="_blank" rel="noopener">{t}</a></>)}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
     <section style="margin-top: 5rem;" aria-labelledby="further-reading">
       <div class="section-label">Further reading</div>
       <h2 class="section-title" style="font-size:2.2rem;" id="further-reading">EU &amp; <em>open source</em></h2>
@@ -140,6 +189,10 @@ const updatedLabel = updated?.toLocaleDateString('en-GB', { year: 'numeric', mon
 
   <Footer />
 </BaseLayout>
+
+<script>
+  import '../scripts/gloss.ts';
+</script>
 
 <script>
   (function () {

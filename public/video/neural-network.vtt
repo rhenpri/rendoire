@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.190 --> 00:00:02.640
+A neural network is a lot of very simple sums,
+
+00:00:02.640 --> 00:00:03.800
+wired together.
+
+00:00:03.800 --> 00:00:06.010
+Each circle takes in some numbers,
+
+00:00:06.010 --> 00:00:08.020
+multiplies each one by a weight,
+
+00:00:08.020 --> 00:00:09.070
+and adds them up.
+
+00:00:09.070 --> 00:00:10.840
+If the total is high enough,
+
+00:00:10.840 --> 00:00:12.350
+it passes a signal on.
+
+00:00:12.350 --> 00:00:15.270
+One of these on its own can't do much.
+
+00:00:15.270 --> 00:00:16.920
+Thousands of them in layers
+
+00:00:16.920 --> 00:00:18.270
+can recognise a face.
+
+00:00:18.270 --> 00:00:19.970
+When it gets an answer wrong,
+
+00:00:19.970 --> 00:00:21.380
+the error is sent backwards
+
+00:00:21.380 --> 00:00:22.371
+through the network,
+
+00:00:22.371 --> 00:00:24.550
+and every weight moves a tiny bit.
+
+00:00:24.550 --> 00:00:26.580
+That's called backpropagation,
+
+00:00:26.580 --> 00:00:28.751
+and it's how the network learns.

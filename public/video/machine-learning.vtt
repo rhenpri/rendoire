@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:01.970
+Say you want to catch spam.
+
+00:00:01.970 --> 00:00:03.350
+You could write a rule,
+
+00:00:03.350 --> 00:00:06.540
+like block any email that says free money.
+
+00:00:06.540 --> 00:00:07.820
+Then the spammers change one word,
+
+00:00:07.820 --> 00:00:09.440
+and your rule is useless.
+
+00:00:09.440 --> 00:00:11.173
+Machine learning flips that round.
+
+00:00:11.173 --> 00:00:13.230
+You collect thousands of emails
+
+00:00:13.230 --> 00:00:15.040
+already marked as spam or not,
+
+00:00:15.040 --> 00:00:17.540
+and let the computer find the pattern itself.
+
+00:00:17.540 --> 00:00:18.931
+What comes out is a model.
+
+00:00:18.931 --> 00:00:21.250
+Give it an email it has never seen,
+
+00:00:21.250 --> 00:00:24.190
+and it scores how likely it is to be spam.
+
+00:00:24.190 --> 00:00:26.250
+Nobody wrote the rule.
+
+00:00:26.250 --> 00:00:27.090
+It learned it from examples.

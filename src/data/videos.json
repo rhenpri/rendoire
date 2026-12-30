@@ -1,0 +1,277 @@
+{
+  "gradient-descent": {
+    "title": "How a model learns",
+    "seconds": 28.5,
+    "lines": [
+      "A model is a guess with settings you can change. Here, the guess is a straight line, and it has two settings: how steep it is, and where it starts.",
+      "The gaps between the line and the dots are its mistakes. Training measures those gaps, then nudges both settings in whichever direction makes them smaller.",
+      "Do that a few hundred times and the line fits. A large language model learns the same way. It just has billions of settings instead of two."
+    ]
+  },
+  "machine-learning": {
+    "title": "Machine learning",
+    "seconds": 28.3,
+    "lines": [
+      "Say you want to catch spam. You could write a rule, like block any email that says free money. Then the spammers change one word, and your rule is useless.",
+      "Machine learning flips that round. You collect thousands of emails already marked as spam or not, and let the computer find the pattern itself.",
+      "What comes out is a model. Give it an email it has never seen, and it scores how likely it is to be spam. Nobody wrote the rule. It learned it from examples."
+    ]
+  },
+  "overfitting": {
+    "title": "Overfitting",
+    "seconds": 26.3,
+    "lines": [
+      "Here's a model that scores almost perfectly on the data it learned from. It sounds brilliant, and it might be useless.",
+      "Look at what it did. It bent itself through every single point, including the random noise. It memorised the answers instead of learning the pattern.",
+      "So you hold some data back, like a sealed exam. When the training error keeps falling but the exam error starts to climb, that's overfitting, and that's where you stop."
+    ]
+  },
+  "neural-network": {
+    "title": "Neural network",
+    "seconds": 29.8,
+    "lines": [
+      "A neural network is a lot of very simple sums, wired together. Each circle takes in some numbers, multiplies each one by a weight, and adds them up.",
+      "If the total is high enough, it passes a signal on. One of these on its own can't do much. Thousands of them in layers can recognise a face.",
+      "When it gets an answer wrong, the error is sent backwards through the network, and every weight moves a tiny bit. That's called backpropagation, and it's how the network learns."
+    ]
+  },
+  "deep-learning": {
+    "title": "Deep learning",
+    "seconds": 27.2,
+    "lines": [
+      "To a computer, a photo is just a grid of numbers. So how does it find the cat?",
+      "It works in layers. The first layer picks out edges. The next one joins edges into shapes. The one after that joins shapes into parts, like an ear or an eye.",
+      "Nobody tells it to look for ears. It learns that from examples, because ears turn out to be useful for spotting cats. Deep learning just means there are a lot of layers."
+    ]
+  },
+  "foundation-model": {
+    "title": "Foundation model",
+    "seconds": 30.0,
+    "lines": [
+      "It used to be one job, one model. One for translation, one for spam, one for search, and each of them trained from scratch.",
+      "A foundation model is trained once, on a huge slice of human writing and code. That's slow, and it costs a fortune. But the result isn't tied to any one job.",
+      "So you build on it. A good prompt can turn it into a support assistant, a coding partner or a search tool. One expensive model underneath, and lots of cheap uses on top."
+    ]
+  },
+  "llm": {
+    "title": "Large language model",
+    "seconds": 26.9,
+    "lines": [
+      "A large language model does one thing. It looks at the text so far, and predicts what comes next.",
+      "The cat sat on the what? The model scores every word piece it knows. The word floor gets a high score. Sofa gets less. Refrigerator gets almost nothing.",
+      "It picks one, adds it to the text, and runs the whole thing again. Every answer you've had from a chatbot was written like that, one small piece at a time."
+    ]
+  },
+  "hallucination": {
+    "title": "Hallucination",
+    "seconds": 27.6,
+    "lines": [
+      "Ask a model about a book that doesn't exist, and it may well tell you who wrote it, and when. It isn't lying. It has no idea that it's wrong.",
+      "A language model predicts likely words. On its own, it doesn't look anything up. Most of the time, likely and true are the same thing. When they're not, it sounds just as confident.",
+      "So give it something to check against. Hand it the source, ask it to quote the line it used, and then read that line yourself."
+    ]
+  },
+  "multimodal": {
+    "title": "Multimodal",
+    "seconds": 25.2,
+    "lines": [
+      "You take a photo of your boiler and ask, what does this light mean? That's two kinds of input at once: a picture, and a question.",
+      "A multimodal model chops the picture into small patches, and the question into tokens. Then it turns both into the same kind of numbers.",
+      "Both are just numbers now, so the model can connect the word light to the patch where the light is. Sound and video can work in the same way."
+    ]
+  },
+  "transformer": {
+    "title": "Transformer",
+    "seconds": 28.8,
+    "lines": [
+      "Older language models read a sentence one word at a time, and by the end they'd started to forget the beginning. The transformer fixed that in 2017.",
+      "It looks at every word at once. In each layer, attention lets the words share information with each other, and then each one is processed on its own.",
+      "Put dozens of those layers together and you've got the design behind nearly every modern chatbot. It's also the last letter of GPT: transformer."
+    ]
+  },
+  "attention": {
+    "title": "Attention",
+    "seconds": 27.4,
+    "lines": [
+      "The animal didn't cross the street because it was too tired. You know straight away that it means the animal. A model has to work that out.",
+      "Attention is how. The word it scores every other word in the sentence, and pulls in meaning from the ones that score highest. Here, that's animal.",
+      "Now change the last word from tired to wide. The score moves over to street. Nearly the same sentence, a different meaning, and nobody wrote a grammar rule."
+    ]
+  },
+  "token": {
+    "title": "Token",
+    "seconds": 26.8,
+    "lines": [
+      "A language model never sees words the way you do. It sees tokens: common chunks of text, each with its own number.",
+      "Short, common words are usually one token. A longer one like tokenisation gets cut into pieces the model already knows.",
+      "That's why chatbots can struggle to count the letters in a word. They see the chunks, and not the letters. It's also how you're billed: per token in, and per token out."
+    ]
+  },
+  "embedding": {
+    "title": "Embedding",
+    "seconds": 29.9,
+    "lines": [
+      "How does a computer know that a kitten is closer to a cat than to a car? It turns each word into a list of numbers, and treats that list like a position on a map.",
+      "Things with similar meanings land close together. Animals over here, vehicles over there. Nobody places them by hand. The positions are learned from how words get used.",
+      "So searching by meaning is just finding the nearest points. Search for puppy, and you can find a page about dogs that never uses the word puppy."
+    ]
+  },
+  "context-window": {
+    "title": "Context window",
+    "seconds": 28.1,
+    "lines": [
+      "On its own, a chatbot doesn't remember you. Every time you send a message, the whole conversation is sent to the model again, from the top.",
+      "It all has to fit in the context window, which is a fixed number of tokens. Your instructions, your documents and the whole chat share the same space.",
+      "When it fills up, something has to go. The oldest messages get dropped, or squashed into a summary. That's why long chats can forget what you said at the beginning."
+    ]
+  },
+  "training-vs-inference": {
+    "title": "Training vs inference",
+    "seconds": 28.0,
+    "lines": [
+      "A model has two lives. In the first one, it's training. Thousands of chips can run for weeks, and every weight inside it keeps changing.",
+      "Then it's frozen. From that point on, the weights are fixed. Every question you ask just runs through them. That's called inference.",
+      "So when you correct a chatbot, the model itself doesn't learn. Your correction is only in the conversation. Start a new chat, and it's gone, unless the app saved it for you."
+    ]
+  },
+  "fine-tuning": {
+    "title": "Fine-tuning",
+    "seconds": 28.2,
+    "lines": [
+      "You want every answer in your own house style. You could explain the style in every prompt, or you could teach the model once.",
+      "Fine-tuning takes a model that's already trained, and trains it a little more on your examples. Usually hundreds or thousands of them, showing exactly what good looks like.",
+      "It's great for style and format. It's a poor way to teach facts, because facts change and you'd have to train it again. Try a better prompt first. It's cheaper, and you can undo it."
+    ]
+  },
+  "rag": {
+    "title": "RAG",
+    "seconds": 26.3,
+    "lines": [
+      "Ask a model about your company's refund policy, and it can only guess. It was never trained on your documents.",
+      "So before it answers, you search your own files for the passages closest to the question. Then you paste the best ones into the prompt.",
+      "Now it's an open book exam. The model reads the passages, answers from them, and tells you which one it used. That's retrieval augmented generation, or RAG for short."
+    ]
+  },
+  "agent": {
+    "title": "Agent",
+    "seconds": 30.1,
+    "lines": [
+      "A chatbot answers you. An agent goes and does something. The difference is a loop, and some tools.",
+      "You give it a job: find out why the website is slow. It picks a step, runs a tool, reads what came back, and decides what to do next. Then it goes round again until it's finished.",
+      "That makes it powerful, and harder to predict. A small mistake early on can carry through every step after it. That's why you limit what it can touch, and check the steps that matter."
+    ]
+  },
+  "mcp": {
+    "title": "Model Context Protocol",
+    "seconds": 27.4,
+    "lines": [
+      "Say you've got three AI apps and four tools. To connect them all, somebody has to build twelve separate integrations, and then keep them working.",
+      "The Model Context Protocol is one standard plug. Each tool gets wrapped once, as a server. Each app learns to speak the protocol once. Twelve jobs become seven.",
+      "Any app can then use any tool. Just remember that a plug is also a way in, so only connect servers you trust."
+    ]
+  },
+  "drift": {
+    "title": "Drift",
+    "seconds": 29.9,
+    "lines": [
+      "You launch a model and it works. A year later the code hasn't changed, the model hasn't changed, and the answers are worse. So what happened?",
+      "The world moved. Prices went up, people started using new words, and customers changed how they behave. The live data no longer looks like the training data. That's drift.",
+      "Nothing crashes, so nobody notices. You have to measure it. Score the model on fresh examples, set an alert for when it slips, and then retrain it."
+    ]
+  },
+  "self-hosting": {
+    "title": "Self-hosting",
+    "seconds": 31.1,
+    "lines": [
+      "When you save a photo to the cloud, it goes onto a computer that belongs to somebody else. Self-hosting means that computer is yours.",
+      "It can be an old laptop, or a small box in a cupboard. It runs the same kind of apps: one for photos, one for files, one for films. You open them in a browser, just like before.",
+      "You swap a monthly bill for a bit of responsibility. The updates and the backups are your job now. So start with one app you'd actually miss, and get that right first."
+    ]
+  },
+  "containers": {
+    "title": "Containers",
+    "seconds": 29.5,
+    "lines": [
+      "It works on my machine. Every developer has said it. The app needed one version of a library, and the server had another.",
+      "A container packs the app up with everything it needs, and runs it in its own space. Ten apps, ten containers, and they stay out of each other's way.",
+      "It's light, because they all share the same operating system core. Docker is the best known tool for it. If one breaks, throw it away and start a fresh one. Just keep your data outside the container."
+    ]
+  },
+  "virtual-machines": {
+    "title": "Virtual machines",
+    "seconds": 30.8,
+    "lines": [
+      "One computer, pretending to be several. That's what virtual machines are. A layer called the hypervisor splits up the real hardware, and gives each one its own slice.",
+      "Each slice runs a complete operating system, and behaves like a real computer. That takes more memory than a container, but the wall between them is much thicker.",
+      "And you can freeze one before you change anything. Take a snapshot, try the risky update, and if it goes wrong, roll back. Proxmox is a popular free way to do it."
+    ]
+  },
+  "dns": {
+    "title": "DNS",
+    "seconds": 35.2,
+    "lines": [
+      "Computers don't find each other by name. They use numbers. So when you type in a web address, the first thing your phone does is ask: what number is that?",
+      "That's DNS, the phone book of the internet. Your question goes to a resolver, and it comes back with an address, usually in a few thousandths of a second.",
+      "Now run your own resolver. When an app asks for a known advert or tracking server, it says there's no such place. It won't catch everything, but it covers every device in the house. Pi-hole and AdGuard Home both work like that."
+    ]
+  },
+  "nat": {
+    "title": "NAT",
+    "seconds": 29.8,
+    "lines": [
+      "Your house usually has one public address. Behind it, your phone, your laptop and your telly all have private ones that nobody outside can reach.",
+      "Your router keeps a list. When your laptop asks for a page, the router notes it down, and sends the reply back to the right device. That's called NAT.",
+      "But if somebody knocks from outside, there's no note on the list, so the router drops it. That's good for safety, and it's exactly why reaching your own server from outside is hard."
+    ]
+  },
+  "wireguard": {
+    "title": "WireGuard",
+    "seconds": 30.2,
+    "lines": [
+      "A VPN is a private tunnel through a public network. WireGuard is a modern way to build one, and it starts with keys.",
+      "Each device makes a pair. The private key never leaves the device. The public one, you hand out. With your private key and their public key, both ends work out the same shared secret, without ever sending it.",
+      "From then on, every packet is locked before it leaves, and opened when it lands. Anyone in between can see that something went past, but not what it was."
+    ]
+  },
+  "tailscale": {
+    "title": "How Tailscale works",
+    "seconds": 87.7,
+    "lines": [
+      "You want to reach a computer at home from a train. Both ends sit behind routers that drop anything they weren't expecting. So how do two devices connect, when neither one can be called?",
+      "The old answer was a VPN server in the middle. Everything goes in to it and back out again. It's slow if that server is far away, and when it falls over, so does everything else.",
+      "A mesh is different. Every device talks straight to every other device. Tailscale builds one, using WireGuard for the encrypted tunnels. The clever part is how the devices find each other.",
+      "First, there's a coordination server. Each device signs in and leaves its public key. The server passes those keys around, along with the rules on who can talk to who. Private keys never leave your devices.",
+      "Next, each device asks a helper on the internet, what address do you see me coming from? That's called STUN, and it tells each device how it looks from outside.",
+      "Then both sides send a packet at about the same time. Each router sees its own device calling out, so it lets the other side back in. That's hole punching, and now they've got a direct line.",
+      "Some networks still won't allow it. Then the traffic goes through a relay, called DERP. It's still locked end to end, so the relay is only passing along packets that it can't read.",
+      "So the server in the middle makes the introductions. It doesn't carry the conversation. And if you'd rather run that part yourself, Headscale is an open source version of it."
+    ]
+  },
+  "reverse-proxy": {
+    "title": "Reverse proxy",
+    "seconds": 29.9,
+    "lines": [
+      "You've got five apps on one server, and each one sits on its own port number. Nobody wants to remember which number is the photos.",
+      "A reverse proxy is the front desk. Every request comes to one door. It reads the name you asked for, and passes you to the right app behind it.",
+      "It also handles the padlock. It gets a certificate for your address and encrypts the traffic, so every app gets HTTPS without doing any extra work. With a tool called Caddy, that's automatic."
+    ]
+  },
+  "backups": {
+    "title": "Backups",
+    "seconds": 31.6,
+    "lines": [
+      "Two drives holding the same files is not a backup. Delete a photo on one, and it's deleted on both. The mirror did exactly what it was told.",
+      "A backup is a separate copy that you can go back to. The rule is three, two, one. Three copies of your data, on two different kinds of storage, with one of them somewhere else.",
+      "The one somewhere else is for fire, theft and ransomware. And a backup you've never restored is only a hope. So once a month, choose a photo, and restore it from the backup."
+    ]
+  },
+  "local-ai": {
+    "title": "Local AI",
+    "seconds": 32.7,
+    "lines": [
+      "You can run a language model on your own computer, with the internet switched off. The question is whether it fits.",
+      "Say a model has eight billion weights, and every weight is sixteen bits long. That's about sixteen gigabytes, and most laptops can't spare it. The fix is to shorten those numbers, from sixteen bits down to four.",
+      "Now it's about four gigabytes, and only slightly worse. That's called quantisation. Tools like Ollama give you models that are already shrunk. They're not as clever as the biggest ones, but what you type stays on your desk."
+    ]
+  }
+}

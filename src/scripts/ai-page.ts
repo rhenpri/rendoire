@@ -439,44 +439,4 @@ if (stageEls.length) {
   stageEls.forEach((s) => io.observe(s));
 }
 
-/* ------------------------------------------------------------------ */
-/*  Glossary explorer (tabs)                                           */
-/* ------------------------------------------------------------------ */
-const gloss = document.querySelector<HTMLElement>('[data-gloss]');
-if (gloss) {
-  const tabs = $$<HTMLButtonElement>(gloss, '[role="tab"]');
-  const panels = $$<HTMLElement>(gloss, '[role="tabpanel"]');
-  const select = (i: number, focus = false) => {
-    tabs.forEach((t, j) => {
-      t.setAttribute('aria-selected', String(j === i));
-      t.tabIndex = j === i ? 0 : -1;
-    });
-    panels.forEach((p, j) => {
-      if (j === i) p.setAttribute('data-active', '');
-      else p.removeAttribute('data-active');
-    });
-    if (focus) tabs[i].focus();
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(i));
-    t.addEventListener('keydown', (e) => {
-      const k = e.key;
-      let j = -1;
-      if (k === 'ArrowDown' || k === 'ArrowRight') j = (i + 1) % tabs.length;
-      else if (k === 'ArrowUp' || k === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
-      else if (k === 'Home') j = 0;
-      else if (k === 'End') j = tabs.length - 1;
-      if (j < 0) return;
-      e.preventDefault();
-      select(j, true);
-    });
-  });
-  // A link from elsewhere straight to a term opens it.
-  const fromHash = () => {
-    const i = panels.findIndex((p) => `#${p.id}` === location.hash);
-    if (i >= 0) select(i);
-  };
-  window.addEventListener('hashchange', fromHash);
-  gloss.classList.add('is-live');
-  fromHash();
-}
+import './gloss.ts';

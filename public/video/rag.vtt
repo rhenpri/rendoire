@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.210 --> 00:00:01.280
+Ask a model about your
+
+00:00:01.280 --> 00:00:03.100
+company's refund policy,
+
+00:00:03.100 --> 00:00:04.000
+and it can only guess.
+
+00:00:04.000 --> 00:00:05.870
+It was never trained on your documents.
+
+00:00:05.870 --> 00:00:08.870
+So before it answers, you search your own
+
+00:00:08.870 --> 00:00:09.870
+files for the passages
+
+00:00:09.870 --> 00:00:10.870
+closest to the question.
+
+00:00:10.870 --> 00:00:13.740
+Then you paste the best ones into the prompt.
+
+00:00:13.740 --> 00:00:15.740
+Now it's an open book exam.
+
+00:00:15.740 --> 00:00:17.740
+The model reads the passages,
+
+00:00:17.740 --> 00:00:18.880
+answers from them,
+
+00:00:18.880 --> 00:00:20.880
+and tells you which one it used.
+
+00:00:20.880 --> 00:00:23.620
+That's retrieval augmented generation,
+
+00:00:23.620 --> 00:00:25.560
+or RAG for short.

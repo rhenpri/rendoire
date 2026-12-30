@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.170 --> 00:00:01.930
+It works on my machine.
+
+00:00:01.930 --> 00:00:03.360
+Every developer has said it.
+
+00:00:03.360 --> 00:00:05.980
+The app needed one version of a library,
+
+00:00:05.980 --> 00:00:07.490
+and the server had another.
+
+00:00:07.490 --> 00:00:08.880
+A container packs the app
+
+00:00:08.880 --> 00:00:10.450
+up with everything it needs,
+
+00:00:10.450 --> 00:00:12.210
+and runs it in its own space.
+
+00:00:12.210 --> 00:00:14.720
+Ten apps, ten containers,
+
+00:00:14.720 --> 00:00:16.460
+and they stay out of each other's way.
+
+00:00:16.460 --> 00:00:18.400
+It's light, because they all share
+
+00:00:18.400 --> 00:00:20.180
+the same operating system core.
+
+00:00:20.180 --> 00:00:22.470
+Docker is the best known tool for it.
+
+00:00:22.470 --> 00:00:23.410
+If one breaks,
+
+00:00:23.410 --> 00:00:25.710
+throw it away and start a fresh one.
+
+00:00:25.710 --> 00:00:28.460
+Just keep your data outside the container.

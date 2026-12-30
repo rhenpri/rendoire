@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.360
+A large language model does one thing.
+
+00:00:02.360 --> 00:00:04.080
+It looks at the text so far,
+
+00:00:04.080 --> 00:00:05.990
+and predicts what comes next.
+
+00:00:05.990 --> 00:00:07.240
+The cat sat on the what?
+
+00:00:07.240 --> 00:00:09.910
+The model scores every word piece it knows.
+
+00:00:09.910 --> 00:00:12.090
+The word floor gets a high score.
+
+00:00:12.240 --> 00:00:13.970
+Sofa gets less.
+
+00:00:13.970 --> 00:00:15.970
+Refrigerator gets almost nothing.
+
+00:00:15.970 --> 00:00:18.240
+It picks one, adds it to the text,
+
+00:00:18.240 --> 00:00:20.390
+and runs the whole thing again.
+
+00:00:20.420 --> 00:00:22.040
+Every answer you've had from a chatbot was
+
+00:00:22.040 --> 00:00:25.490
+written like that, one small piece at a time.

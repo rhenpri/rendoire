@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:03.140
+On its own, a chatbot doesn't remember you.
+
+00:00:03.140 --> 00:00:04.900
+Every time you send a message,
+
+00:00:04.900 --> 00:00:06.440
+the whole conversation is sent
+
+00:00:06.440 --> 00:00:08.690
+to the model again, from the top.
+
+00:00:08.690 --> 00:00:10.731
+It all has to fit in the context window,
+
+00:00:10.731 --> 00:00:12.680
+which is a fixed number of tokens.
+
+00:00:12.680 --> 00:00:13.940
+Your instructions,
+
+00:00:13.940 --> 00:00:15.420
+your documents and the whole
+
+00:00:15.420 --> 00:00:17.060
+chat share the same space.
+
+00:00:17.060 --> 00:00:19.760
+When it fills up, something has to go.
+
+00:00:19.760 --> 00:00:21.680
+The oldest messages get dropped,
+
+00:00:21.680 --> 00:00:23.330
+or squashed into a summary.
+
+00:00:23.330 --> 00:00:25.010
+That's why long chats can forget
+
+00:00:25.010 --> 00:00:27.150
+what you said at the beginning.

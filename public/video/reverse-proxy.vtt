@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:02.550
+You've got five apps on one server,
+
+00:00:02.550 --> 00:00:04.810
+and each one sits on its own port number.
+
+00:00:04.810 --> 00:00:06.170
+Nobody wants to remember
+
+00:00:06.170 --> 00:00:07.810
+which number is the photos.
+
+00:00:07.810 --> 00:00:10.370
+A reverse proxy is the front desk.
+
+00:00:10.370 --> 00:00:12.360
+Every request comes to one door.
+
+00:00:12.360 --> 00:00:14.000
+It reads the name you asked for,
+
+00:00:14.000 --> 00:00:16.300
+and passes you to the right app behind it.
+
+00:00:16.300 --> 00:00:18.290
+It also handles the padlock.
+
+00:00:18.290 --> 00:00:19.720
+It gets a certificate for your
+
+00:00:19.720 --> 00:00:21.590
+address and encrypts the traffic,
+
+00:00:21.590 --> 00:00:23.510
+so every app gets HTTPS
+
+00:00:23.510 --> 00:00:26.240
+without doing any extra work.
+
+00:00:26.240 --> 00:00:28.800
+With a tool called Caddy, that's automatic.

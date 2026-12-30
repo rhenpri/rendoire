@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:02.890
+Say you've got three AI apps and four tools.
+
+00:00:02.890 --> 00:00:04.180
+To connect them all,
+
+00:00:04.180 --> 00:00:05.410
+somebody has to build twelve
+
+00:00:05.410 --> 00:00:06.650
+separate integrations,
+
+00:00:06.650 --> 00:00:08.010
+and then keep them working.
+
+00:00:08.010 --> 00:00:09.650
+The Model Context Protocol
+
+00:00:09.650 --> 00:00:11.050
+is one standard plug.
+
+00:00:11.050 --> 00:00:13.590
+Each tool gets wrapped once, as a server.
+
+00:00:13.590 --> 00:00:16.440
+Each app learns to speak the protocol once.
+
+00:00:16.440 --> 00:00:18.440
+Twelve jobs become seven.
+
+00:00:18.440 --> 00:00:21.030
+Any app can then use any tool.
+
+00:00:21.030 --> 00:00:23.970
+Just remember that a plug is also a way in,
+
+00:00:23.970 --> 00:00:26.630
+so only connect servers you trust.

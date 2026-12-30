@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:01.800
+Older language models read
+
+00:00:01.800 --> 00:00:03.730
+a sentence one word at a time,
+
+00:00:03.730 --> 00:00:05.330
+and by the end they'd started
+
+00:00:05.330 --> 00:00:06.280
+to forget the beginning.
+
+00:00:06.280 --> 00:00:09.040
+The transformer fixed that in 2017.
+
+00:00:09.040 --> 00:00:10.790
+It looks at every word at once.
+
+00:00:10.790 --> 00:00:12.550
+In each layer,
+
+00:00:12.630 --> 00:00:14.370
+attention lets the words share information
+
+00:00:14.370 --> 00:00:15.190
+with each other,
+
+00:00:15.190 --> 00:00:17.970
+and then each one is processed on its own.
+
+00:00:17.970 --> 00:00:20.210
+Put dozens of those layers together and you've
+
+00:00:20.210 --> 00:00:21.370
+got the design behind
+
+00:00:21.370 --> 00:00:23.310
+nearly every modern chatbot.
+
+00:00:23.310 --> 00:00:27.460
+It's also the last letter of GPT: transformer.

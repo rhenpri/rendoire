@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:02.350
+A chatbot answers you.
+
+00:00:02.350 --> 00:00:04.280
+An agent goes and does something.
+
+00:00:04.280 --> 00:00:07.010
+The difference is a loop, and some tools.
+
+00:00:07.010 --> 00:00:08.520
+You give it a job:
+
+00:00:08.520 --> 00:00:10.490
+find out why the website is slow.
+
+00:00:10.490 --> 00:00:13.030
+It picks a step, runs a tool,
+
+00:00:13.030 --> 00:00:14.350
+reads what came back,
+
+00:00:14.350 --> 00:00:16.340
+and decides what to do next.
+
+00:00:16.340 --> 00:00:19.260
+Then it goes round again until it's finished.
+
+00:00:19.260 --> 00:00:21.530
+That makes it powerful, and harder to predict.
+
+00:00:21.530 --> 00:00:23.260
+A small mistake early on can
+
+00:00:23.260 --> 00:00:25.520
+carry through every step after it.
+
+00:00:25.520 --> 00:00:26.920
+That's why you limit what it can touch,
+
+00:00:26.920 --> 00:00:28.840
+and check the steps that matter.

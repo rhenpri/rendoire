@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.030
+A model is a guess
+
+00:00:01.030 --> 00:00:03.010
+with settings you can change.
+
+00:00:03.010 --> 00:00:05.370
+Here, the guess is a straight line,
+
+00:00:05.370 --> 00:00:07.010
+and it has two settings:
+
+00:00:07.010 --> 00:00:09.310
+how steep it is, and where it starts.
+
+00:00:09.310 --> 00:00:10.820
+The gaps between the line
+
+00:00:10.820 --> 00:00:12.620
+and the dots are its mistakes.
+
+00:00:12.620 --> 00:00:15.170
+Training measures those gaps, then nudges both
+
+00:00:15.170 --> 00:00:16.610
+settings in whichever
+
+00:00:16.610 --> 00:00:18.540
+direction makes them smaller.
+
+00:00:18.540 --> 00:00:21.710
+Do that a few hundred times and the line fits.
+
+00:00:21.710 --> 00:00:24.420
+A large language model learns the same way.
+
+00:00:24.420 --> 00:00:25.400
+It just has billions
+
+00:00:25.400 --> 00:00:27.220
+of settings instead of two.

@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:01.220
+To a computer,
+
+00:00:01.220 --> 00:00:03.300
+a photo is just a grid of numbers.
+
+00:00:03.300 --> 00:00:05.450
+So how does it find the cat?
+
+00:00:05.450 --> 00:00:07.190
+It works in layers.
+
+00:00:07.190 --> 00:00:09.110
+The first layer picks out edges.
+
+00:00:09.110 --> 00:00:11.590
+The next one joins edges into shapes.
+
+00:00:11.590 --> 00:00:14.150
+The one after that joins shapes into parts,
+
+00:00:14.150 --> 00:00:15.880
+like an ear or an eye.
+
+00:00:15.880 --> 00:00:18.120
+Nobody tells it to look for ears.
+
+00:00:18.120 --> 00:00:19.740
+It learns that from examples,
+
+00:00:19.740 --> 00:00:21.030
+because ears turn out to be
+
+00:00:21.030 --> 00:00:22.600
+useful for spotting cats.
+
+00:00:22.600 --> 00:00:24.270
+Deep learning just means
+
+00:00:24.270 --> 00:00:26.350
+there are a lot of layers.

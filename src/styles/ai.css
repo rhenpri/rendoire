@@ -7,7 +7,7 @@
 /* ---- Page stats -------------------------------------------------- */
 .ai-stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1px;
   margin: 1.5rem 0 0;
   background: var(--border);
@@ -164,6 +164,12 @@
   line-height: 1.5;
   letter-spacing: -0.005em;
   color: var(--text);
+}
+.stage-video {
+  margin-top: 2.5rem;
+}
+.stage-video + .stage-figs {
+  margin-top: 0;
 }
 .stage-figs {
   display: grid;
@@ -911,108 +917,6 @@
   stroke-width: 1;
 }
 
-/* ---- Glossary explorer ------------------------------------------- */
-.gloss {
-  margin-top: 7rem;
-  padding-top: 4.5rem;
-  border-top: var(--hair);
-}
-.gloss-explorer {
-  display: grid;
-  gap: 2.5rem;
-}
-/* Terms wrap in groups above the panel, so the panel never sits in a void. */
-.gloss-index {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem 0.3rem;
-  padding-bottom: 1.5rem;
-  border-bottom: var(--hair);
-}
-.gloss-group {
-  flex-basis: 100%;
-  margin: 1rem 0 0.2rem;
-  font-family: var(--fm);
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: var(--eyebrow-track);
-  text-transform: uppercase;
-  color: var(--mid);
-}
-.gloss-group:first-child {
-  margin-top: 0;
-}
-.gloss-tab {
-  padding: 0.4rem 0.75rem;
-  font: inherit;
-  font-size: 0.86rem;
-  color: var(--muted);
-  background: none;
-  border: var(--hair);
-  border-radius: 4px;
-  cursor: pointer;
-  transition: color var(--t-fast) var(--ease-std), background var(--t-fast) var(--ease-std), border-color var(--t-fast) var(--ease-std);
-}
-.gloss-tab:hover {
-  color: var(--text);
-  border-color: rgba(255, 255, 255, 0.32);
-}
-/* Selected term in white: the panel's diagram keeps the one green chip. */
-.gloss-tab[aria-selected='true'] {
-  color: var(--bg);
-  background: var(--text);
-  border-color: var(--text);
-}
-.gloss-explorer:not(.is-live) .gloss-index {
-  display: none;
-}
-.gloss-explorer.is-live .gloss-panel:not([data-active]) {
-  display: none;
-}
-.gloss-explorer:not(.is-live) .gloss-panel + .gloss-panel {
-  margin-top: 3rem;
-}
-.gloss-panel {
-  scroll-margin-top: 96px;
-}
-.gloss-kicker {
-  font-family: var(--fm);
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: var(--eyebrow-track);
-  text-transform: uppercase;
-  color: var(--mid);
-  font-variant-numeric: tabular-nums slashed-zero;
-}
-.gloss-term {
-  margin-top: 0.7rem;
-  font-family: var(--fd);
-  font-optical-sizing: auto;
-  font-variation-settings: var(--display-axes);
-  font-weight: 500;
-  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
-  line-height: 1.08;
-  letter-spacing: var(--track-title);
-}
-.gloss-def {
-  margin: 1rem 0 2rem;
-  max-width: 40rem;
-  font-family: var(--fd);
-  font-optical-sizing: auto;
-  font-variation-settings: var(--display-axes);
-  font-size: 1.28rem;
-  line-height: 1.5;
-  color: var(--text);
-}
-.gloss-try {
-  display: inline-block;
-  margin-top: 1rem;
-  font-family: var(--fm);
-  font-size: 0.75rem;
-  color: var(--green);
-}
-
 /* ---- Responsive -------------------------------------------------- */
 @media (max-width: 1080px) {
   .journey {
@@ -1068,22 +972,13 @@
   .stage-outcomes ul {
     grid-template-columns: 1fr;
   }
-  .gloss-index {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: thin;
-  }
-  .gloss-group {
-    display: none;
-  }
-  .gloss-tab {
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
 }
 @media (max-width: 720px) {
   .ai-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ai-stats > :last-child {
+    grid-column: span 2;
   }
   .flow,
   .toy {

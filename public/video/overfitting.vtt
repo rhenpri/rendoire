@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.270 --> 00:00:02.030
+Here's a model that scores almost
+
+00:00:02.030 --> 00:00:04.040
+perfectly on the data it learned from.
+
+00:00:04.040 --> 00:00:06.790
+It sounds brilliant, and it might be useless.
+
+00:00:06.790 --> 00:00:08.010
+Look at what it did.
+
+00:00:08.010 --> 00:00:10.580
+It bent itself through every single point,
+
+00:00:10.580 --> 00:00:12.330
+including the random noise.
+
+00:00:12.330 --> 00:00:13.620
+It memorised the answers
+
+00:00:13.620 --> 00:00:15.440
+instead of learning the pattern.
+
+00:00:15.440 --> 00:00:17.230
+So you hold some data back,
+
+00:00:17.230 --> 00:00:18.580
+like a sealed exam.
+
+00:00:18.580 --> 00:00:20.610
+When the training error keeps falling
+
+00:00:20.610 --> 00:00:22.480
+but the exam error starts to climb,
+
+00:00:22.480 --> 00:00:25.440
+that's overfitting, and that's where you stop.

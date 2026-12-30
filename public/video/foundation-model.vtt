@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:02.830
+It used to be one job, one model.
+
+00:00:02.830 --> 00:00:04.070
+One for translation,
+
+00:00:04.070 --> 00:00:06.710
+one for spam, one for search,
+
+00:00:06.710 --> 00:00:08.690
+and each of them trained from scratch.
+
+00:00:08.690 --> 00:00:10.780
+A foundation model is trained once,
+
+00:00:10.780 --> 00:00:13.120
+on a huge slice of human writing and code.
+
+00:00:13.120 --> 00:00:15.700
+That's slow, and it costs a fortune.
+
+00:00:15.700 --> 00:00:18.640
+But the result isn't tied to any one job.
+
+00:00:18.640 --> 00:00:19.640
+So you build on it.
+
+00:00:19.640 --> 00:00:20.930
+A good prompt can turn
+
+00:00:20.930 --> 00:00:22.720
+it into a support assistant,
+
+00:00:22.720 --> 00:00:24.790
+a coding partner or a search tool.
+
+00:00:24.790 --> 00:00:26.620
+One expensive model underneath,
+
+00:00:26.620 --> 00:00:29.200
+and lots of cheap uses on top.

@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:02.820
+Ask a model about a book that doesn't exist,
+
+00:00:02.820 --> 00:00:04.720
+and it may well tell you who wrote it,
+
+00:00:04.720 --> 00:00:05.340
+and when.
+
+00:00:05.340 --> 00:00:06.570
+It isn't lying.
+
+00:00:06.570 --> 00:00:08.510
+It has no idea that it's wrong.
+
+00:00:08.510 --> 00:00:10.850
+A language model predicts likely words.
+
+00:00:10.850 --> 00:00:13.370
+On its own, it doesn't look anything up.
+
+00:00:13.370 --> 00:00:14.540
+Most of the time,
+
+00:00:14.540 --> 00:00:16.930
+likely and true are the same thing.
+
+00:00:16.930 --> 00:00:19.960
+When they're not, it sounds just as confident.
+
+00:00:19.960 --> 00:00:21.940
+So give it something to check against.
+
+00:00:21.940 --> 00:00:22.900
+Hand it the source,
+
+00:00:22.900 --> 00:00:24.330
+ask it to quote the line it used,
+
+00:00:24.330 --> 00:00:26.600
+and then read that line yourself.

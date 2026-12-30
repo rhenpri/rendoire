@@ -7,9 +7,12 @@ import LineFit from '../components/ai/LineFit.astro';
 import Attention from '../components/ai/Attention.astro';
 import Tokens from '../components/ai/Tokens.astro';
 import EmbedMap from '../components/ai/EmbedMap.astro';
+import ConceptVideo from '../components/ConceptVideo.astro';
+import { videos, termVideo, stageVideo } from '../data/videos';
 import { books, stages, glossary } from '../data/ai';
 import { withRef, bookRel, hasReferral } from '../config';
 import '../styles/ai.css';
+import '../styles/gloss.css';
 
 const bookByTitle = new Map(books.map((b) => [b.title, b]));
 const groups = ['Core', 'Architecture', 'Ops'];
@@ -22,6 +25,7 @@ const startHere = new Set(stages.flatMap((s) => shelfOf(s.bookTitles)).slice(0, 
 const toyCount = stages.reduce((n, s) => n + s.toys.length + s.flows.length, 0);
 const resourceCount = stages.reduce((n, s) => n + s.resources.length, 0);
 const slug = (t: string) => 'term-' + t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+const videoCount = [...Object.values(termVideo), ...Object.values(stageVideo)].filter((s) => videos[s]).length;
 const pad = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
@@ -77,6 +81,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 
     <dl class="ai-stats" aria-label="On this page">
       <div><dt>Stages</dt><dd>{String(stages.length).padStart(2, '0')}</dd></div>
+      <div><dt>Short videos</dt><dd>{String(videoCount).padStart(2, '0')}</dd></div>
       <div><dt>Interactive diagrams</dt><dd>{String(toyCount).padStart(2, '0')}</dd></div>
       <div><dt>Books</dt><dd>{books.length}</dd></div>
       <div><dt>Free resources</dt><dd>{resourceCount}</dd></div>
@@ -106,6 +111,8 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
               </div>
             </header>
             <p class="stage-intro">{stage.intro}</p>
+
+            {stageVideo[stage.id] && <div class="stage-video"><ConceptVideo slug={stageVideo[stage.id]} /></div>}
 
             <div class="stage-figs">
               {stage.toys.includes('linefit') && <LineFit />}
@@ -195,6 +202,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
               <p class="gloss-kicker"><span class="slash" aria-hidden="true">//</span> {t.group} · {pad(i)} of {glossary.length}</p>
               <h3 class="gloss-term">{t.term}</h3>
               <p class="gloss-def">{t.def}</p>
+              {termVideo[t.term] && <ConceptVideo slug={termVideo[t.term]} />}
               <FlowDiagram flow={t.flow} compact />
               {t.tryIt && <a class="gloss-try" href={t.tryIt.href}>{t.tryIt.label} <span class="arrow" aria-hidden="true">↑</span></a>}
             </div>

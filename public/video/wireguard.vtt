@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.230 --> 00:00:01.720
+A VPN is a private tunnel
+
+00:00:01.720 --> 00:00:03.720
+through a public network.
+
+00:00:03.720 --> 00:00:05.880
+WireGuard is a modern way to build one,
+
+00:00:05.880 --> 00:00:07.530
+and it starts with keys.
+
+00:00:07.530 --> 00:00:09.130
+Each device makes a pair.
+
+00:00:09.130 --> 00:00:11.480
+The private key never leaves the device.
+
+00:00:11.480 --> 00:00:13.480
+The public one, you hand out.
+
+00:00:13.480 --> 00:00:16.080
+With your private key and their public key,
+
+00:00:16.080 --> 00:00:18.380
+both ends work out the same shared secret,
+
+00:00:18.380 --> 00:00:19.980
+without ever sending it.
+
+00:00:19.980 --> 00:00:20.980
+From then on,
+
+00:00:20.980 --> 00:00:23.400
+every packet is locked before it leaves,
+
+00:00:23.400 --> 00:00:24.750
+and opened when it lands.
+
+00:00:24.750 --> 00:00:26.140
+Anyone in between can see
+
+00:00:26.140 --> 00:00:27.570
+that something went past,
+
+00:00:27.570 --> 00:00:29.150
+but not what it was.

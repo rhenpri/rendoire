@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.130
+A model has two lives.
+
+00:00:02.130 --> 00:00:03.870
+In the first one, it's training.
+
+00:00:03.870 --> 00:00:06.070
+Thousands of chips can run for weeks,
+
+00:00:06.070 --> 00:00:07.801
+and every weight inside it keeps changing.
+
+00:00:07.801 --> 00:00:09.990
+Then it's frozen.
+
+00:00:09.990 --> 00:00:11.800
+From that point on, the weights are fixed.
+
+00:00:11.800 --> 00:00:13.920
+Every question you ask just runs through them.
+
+00:00:13.920 --> 00:00:15.730
+That's called inference.
+
+00:00:15.730 --> 00:00:17.920
+So when you correct a chatbot,
+
+00:00:17.920 --> 00:00:19.680
+the model itself doesn't learn.
+
+00:00:19.680 --> 00:00:22.590
+Your correction is only in the conversation.
+
+00:00:22.590 --> 00:00:24.550
+Start a new chat, and it's gone,
+
+00:00:24.550 --> 00:00:26.820
+unless the app saved it for you.

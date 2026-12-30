@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.210 --> 00:00:02.720
+One computer, pretending to be several.
+
+00:00:02.720 --> 00:00:04.360
+That's what virtual machines are.
+
+00:00:04.360 --> 00:00:05.860
+A layer called the hypervisor
+
+00:00:05.860 --> 00:00:07.390
+splits up the real hardware,
+
+00:00:07.390 --> 00:00:09.570
+and gives each one its own slice.
+
+00:00:09.570 --> 00:00:12.480
+Each slice runs a complete operating system,
+
+00:00:12.480 --> 00:00:14.310
+and behaves like a real computer.
+
+00:00:14.310 --> 00:00:17.160
+That takes more memory than a container,
+
+00:00:17.160 --> 00:00:19.640
+but the wall between them is much thicker.
+
+00:00:19.640 --> 00:00:20.780
+And you can freeze one
+
+00:00:20.780 --> 00:00:22.310
+before you change anything.
+
+00:00:22.310 --> 00:00:24.990
+Take a snapshot, try the risky update,
+
+00:00:24.990 --> 00:00:27.040
+and if it goes wrong, roll back.
+
+00:00:27.040 --> 00:00:29.690
+Proxmox is a popular free way to do it.

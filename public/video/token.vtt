@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.630
+A language model never
+
+00:00:01.630 --> 00:00:03.400
+sees words the way you do.
+
+00:00:03.400 --> 00:00:06.280
+It sees tokens: common chunks of text,
+
+00:00:06.280 --> 00:00:07.690
+each with its own number.
+
+00:00:07.690 --> 00:00:10.730
+Short, common words are usually one token.
+
+00:00:10.730 --> 00:00:13.390
+A longer one like tokenisation gets cut
+
+00:00:13.390 --> 00:00:15.690
+into pieces the model already knows.
+
+00:00:15.690 --> 00:00:17.420
+That's why chatbots can struggle
+
+00:00:17.420 --> 00:00:19.090
+to count the letters in a word.
+
+00:00:19.090 --> 00:00:21.400
+They see the chunks, and not the letters.
+
+00:00:21.400 --> 00:00:23.210
+It's also how you're billed:
+
+00:00:23.210 --> 00:00:25.710
+per token in, and per token out.

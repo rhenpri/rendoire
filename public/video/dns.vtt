@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.280 --> 00:00:02.380
+Computers don't find each other by name.
+
+00:00:02.380 --> 00:00:03.400
+They use numbers.
+
+00:00:03.400 --> 00:00:05.480
+So when you type in a web address,
+
+00:00:05.480 --> 00:00:07.370
+the first thing your phone does is ask:
+
+00:00:07.370 --> 00:00:08.520
+what number is that?
+
+00:00:08.520 --> 00:00:11.660
+That's DNS, the phone book of the internet.
+
+00:00:11.660 --> 00:00:13.890
+Your question goes to a resolver,
+
+00:00:13.890 --> 00:00:15.910
+and it comes back with an address,
+
+00:00:15.910 --> 00:00:18.460
+usually in a few thousandths of a second.
+
+00:00:18.460 --> 00:00:20.880
+Now run your own resolver.
+
+00:00:20.880 --> 00:00:22.600
+When an app asks for a known
+
+00:00:22.600 --> 00:00:24.630
+advert or tracking server,
+
+00:00:24.630 --> 00:00:26.760
+it says there's no such place.
+
+00:00:26.760 --> 00:00:28.310
+It won't catch everything,
+
+00:00:28.310 --> 00:00:30.990
+but it covers every device in the house.
+
+00:00:30.990 --> 00:00:34.390
+Pi-hole and AdGuard Home both work like that.
